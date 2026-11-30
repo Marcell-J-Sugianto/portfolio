@@ -31,7 +31,28 @@
   aspect-ratio: 1;
   border-radius: 50%;
   background: var(--coast-sun);
-  box-shadow: 0 0 0 clamp(8px, 1.4cqw, 17px) #ffdeb772;
+}
+
+.sun::before,
+.sun::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(circle closest-side, transparent 62%, var(--coast-sun) 83%, transparent 100%);
+  opacity: 0;
+}
+
+@keyframes sunRadiate {
+  0% {
+    transform: scale(1.09);
+    opacity: 0.42;
+  }
+
+  100% {
+    transform: scale(2.15);
+    opacity: 0;
+  }
 }
 
 .cloud {
@@ -102,6 +123,13 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .sun::before,
+  .sun::after {
+    animation: sunRadiate 8s ease-out infinite;
+  }
+
+  .sun::after { animation-delay: -4s; }
+
   .skiff { animation: skiffBob 4.5s ease-in-out infinite; }
 }
 
