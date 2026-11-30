@@ -71,22 +71,6 @@
   background: var(--surface);
 }
 
-.media {
-  display: grid;
-  place-items: center;
-  aspect-ratio: 16 / 9;
-  background: var(--placeholder);
-}
-
-.project {
-  max-width: 45rem;
-  margin-inline: auto;
-}
-
-.project p {
-  margin-block: 0.5rem 1rem;
-}
-
 .timeline {
   display: grid;
   gap: 0 1.5rem;
@@ -386,13 +370,6 @@
   background: var(--dusk);
   color: var(--coast-sand);
 }
-
-.project h3 {
-  font: bold clamp(23px, 4vw, 36px)/1.03 var(--font-heading);
-  letter-spacing: -0.06em;
-}
-
-.media { border: 1px solid #a17c9c; }
 
 footer.band { background: var(--ocean); }
 .footer h2 {

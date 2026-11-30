@@ -1,9 +1,9 @@
 import Head from "next/head";
-import Image from "next/image";
 import { useEffect, useRef } from "react";
 
 import ExperienceEntry from "@/components/ExperienceEntry";
 import NavLink from "@/components/NavLink";
+import ProjectEntry from "@/components/ProjectEntry";
 import StackSection from "@/components/StackSection";
 import styles from "@/styles/Home.module.css";
 
@@ -46,14 +46,6 @@ const milestones = [
     paired: true,
   },
 ];
-
-function ImagePlaceholder() {
-  return (
-    <div className={styles.media}>
-      <Image src="/vercel.svg" alt="" width={80} height={69} />
-    </div>
-  );
-}
 
 function HeaderLink({ href, label }: { href: string; label: string }) {
   return (
@@ -195,6 +187,7 @@ export default function Home() {
               title="UX Designer"
               organisation="RMIT × Telstra muru-D"
               description="Helped design an internal tool that takes an idea from evaluation to an early HTML prototype."
+              tags={["s"]}
             />
 
             <ul className={styles.timeline} aria-label="Earlier experience">
@@ -210,11 +203,14 @@ export default function Home() {
         <section id="projects" className={styles.shell + " " + styles.section} aria-labelledby="projects-title">
           <div className={styles.project}>
             <h2 id="projects-title">Projects</h2>
-            <article>
-              <h3>Portfolio Website</h3>
-              <p>My personal site for sharing what I’ve built, the tools I use and the work I’ve been part of.</p>
-              <ImagePlaceholder />
-            </article>
+            <ProjectEntry
+              title="Portfolio Website"
+              description="My personal site for sharing what I’ve built, the tools I use and the work I’ve been part of."
+              image={{ src: "/vercel.svg", alt: "", width: 80, height: 69 }}
+              tags={["Next.js", "TypeScript", "Portfolio"]}
+              liveSiteUrl="https://example.com/"
+              githubRepoUrl="https://github.com/example/portfolio"
+            />
           </div>
         </section>
       </main>
