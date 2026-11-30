@@ -1,0 +1,139 @@
+.coast {
+  position: absolute;
+  inset: 0;
+  container-type: inline-size;
+  overflow: hidden;
+  pointer-events: none;
+  background: linear-gradient(180deg, var(--coast-sky) 0%, #ffc1a0 34%, #ffd19b 58%, #c97887 60%);
+}
+
+.coast > span {
+  position: absolute;
+  display: block;
+}
+
+/* The two offset dot patterns give the illustration its printed texture. */
+.coast::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(#532f51 1px, transparent 1.2px) 0 0 / 7px 7px,
+    radial-gradient(#fff0db 1px, transparent 1.14px) 2px 4px / 11px 11px;
+  opacity: 0.065;
+  mask-image: linear-gradient(transparent, #000 13%, #000 84%, transparent 97%);
+}
+
+.sun {
+  top: 31%;
+  right: 16%;
+  width: clamp(94px, 19cqw, 228px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--coast-sun);
+  box-shadow: 0 0 0 clamp(8px, 1.4cqw, 17px) #ffdeb772;
+}
+
+.cloud {
+  height: 4%;
+  background: #ffddbdad;
+  clip-path: polygon(0% 84%, 9% 48%, 22% 51%, 26% 24%, 40% 18%, 55% 32%,
+    60% 13%, 74% 12%, 83% 37%, 96% 43%, 100% 69%, 93% 82%, 69% 88%, 61% 78%, 27% 94%, 12% 83%);
+}
+
+.cloudOne { top: 28%; left: 2%; width: 24%; }
+.cloudTwo { top: 39%; left: 22%; width: 21%; transform: scaleX(-1); background: #f7a49b; }
+.cloudThree { top: 50%; right: 4%; width: 48%; background: #f5b5a2; }
+
+.headland {
+  inset: 44% 0 34%;
+  background: var(--coast-land);
+  clip-path: polygon(0 20%, 10% 26%, 19% 36%, 24% 52%, 32% 60%, 39% 66%,
+    47% 82%, 52% 94%, 69% 98%, 100% 100%, 0 100%);
+}
+
+.distantShore {
+  inset: 51% 0 37%;
+  background: #713e58;
+  clip-path: polygon(0 0, 6% 9%, 12% 16%, 20% 38%, 25% 66%, 34% 79%, 44% 100%, 0 100%);
+}
+
+.sea {
+  inset: 62% 0 0;
+  background:
+    repeating-linear-gradient(177deg, transparent 0 17px, #d99bb741 17px 19px, transparent 19px 29px),
+    linear-gradient(#795372, var(--coast-sea) 72%, #463651);
+}
+
+.reflection {
+  inset: 62% 7% 2% 54%;
+  background: repeating-linear-gradient(0deg, #fad8a2db 0 2px, #d0929d 3px 4px, transparent 5px 9px);
+  clip-path: polygon(36% 0, 64% 0, 58% 5%, 70% 10%, 52% 18%, 73% 27%, 66% 32%, 86% 39%,
+    78% 44%, 96% 57%, 71% 64%, 95% 72%, 100% 100%, 0 100%, 20% 75%, 5% 64%, 28% 47%,
+    25% 38%, 42% 27%, 25% 18%, 37% 10%, 28% 5%);
+}
+
+.wave {
+  height: 8%;
+  border-top: 2px solid #fbaeb77d;
+  border-radius: 50%;
+  transform: rotate(3deg);
+}
+
+.waveOne { top: 70%; left: 14%; width: 25%; }
+.waveTwo { top: 76%; left: 7%; width: 29%; }
+.waveThree { top: 77%; left: 34%; width: 17%; }
+
+.skiff {
+  inset: 59% auto auto 39%;
+  width: clamp(27px, 4.9cqw, 65px);
+  aspect-ratio: 1.1;
+  transform: rotate(-4deg);
+}
+
+.skiff::before,
+.skiff::after {
+  content: "";
+  position: absolute;
+}
+
+.skiff::before {
+  inset: auto 0 0;
+  height: 19%;
+  clip-path: polygon(0 0, 100% 0, 83% 100%, 16% 100%);
+  background: var(--coast-ink);
+}
+
+.skiff::after {
+  inset: 0 13% 26% 14%;
+  clip-path: polygon(58% 0, 59% 96%, 0 100%, 55% 0, 68% 26%, 100% 94%, 70% 98%);
+  background: #ffe2b5;
+}
+
+.sand {
+  inset: auto -15% -24% -9%;
+  height: 40%;
+  border-radius: 57% 93% 0 0 / 59% 93% 0 0;
+  background: var(--page);
+  box-shadow: 0 -5px 0 #ffe8c8, 0 -12px 0 #efb7b488, 0 -18px 0 #f4c7c43d;
+  transform: rotate(2deg);
+}
+
+:global([data-theme="dark"]) .coast { background: var(--hero); }
+
+:global([data-theme="dark"]) .sand {
+  box-shadow: 0 -5px 0 #a17c9c, 0 -12px 0 #a17c9c80, 0 -18px 0 #a17c9c40;
+}
+
+@media (max-width: 760px) {
+  .sun { top: 40%; right: 15%; width: 26cqw; }
+}
+
+@media (max-width: 490px) {
+  .sun { top: 37%; right: 18%; width: clamp(86px, 26cqw, 116px); }
+  .cloud { height: 6%; }
+}
+
+@media (forced-colors: active) {
+  .coast { display: none; }
+}

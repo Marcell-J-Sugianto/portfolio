@@ -1,6 +1,7 @@
 import Head from "next/head";
 import { useEffect, useRef } from "react";
 
+import CoastalScenery from "@/components/CoastalScenery";
 import ExperienceEntry from "@/components/ExperienceEntry";
 import NavLink from "@/components/NavLink";
 import ProjectEntry from "@/components/ProjectEntry";
@@ -153,8 +154,7 @@ export default function Home() {
       <main ref={mainRef} id="main" tabIndex={-1}>
         <section id="welcome" aria-labelledby="welcome-title">
           <div className={styles.hero}>
-            {/* Reserve the full-width scene independently of the heading. */}
-            <div className={styles.scenery} aria-hidden="true" />
+            <CoastalScenery />
             <div className={styles.shell + " " + styles.heroCopy}>
               <h1 id="welcome-title">Marcell <em>JS.</em></h1>
               <p>Web developer in Melbourne</p>
