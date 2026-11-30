@@ -102,7 +102,7 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .skiff { animation: skiffBob 5s ease-in-out infinite; }
+  .skiff { animation: skiffBob 4.5s ease-in-out infinite; }
 }
 
 .skiff::before,
