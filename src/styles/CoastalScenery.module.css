@@ -88,7 +88,21 @@
   inset: 59% auto auto 39%;
   width: clamp(27px, 4.9cqw, 65px);
   aspect-ratio: 1.1;
-  transform: rotate(-4deg);
+  transform-origin: right;
+}
+
+@keyframes skiffBob {
+  0%, 100% {
+    transform: translateY(1.5px) rotate(1.5deg);
+  }
+
+  50% {
+    transform: translateY(-1.5px) rotate(-1.5deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .skiff { animation: skiffBob 5s ease-in-out infinite; }
 }
 
 .skiff::before,
