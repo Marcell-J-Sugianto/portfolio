@@ -36,18 +36,14 @@
 
 .hero {
   position: relative;
-  min-height: clamp(19rem, 46vw, 35rem);
-  background: var(--surface);
-}
-
-.scenery {
-  position: absolute;
-  inset: 0;
+  isolation: isolate;
+  min-height: clamp(385px, 46vw, 555px);
+  background: var(--hero);
 }
 
 .heroCopy {
   position: relative;
-  padding-block: 2rem;
+  padding-block: 35px 2rem;
   text-align: center;
 }
 
@@ -327,8 +323,6 @@
   font-weight: 600;
 }
 
-.hero { background: var(--hero); }
-
 .heroCopy h1 {
   font: 700 clamp(54px, 12vw, 137px)/0.96 var(--font-heading);
   letter-spacing: -0.068em;
@@ -345,6 +339,17 @@
   margin-top: 9px;
   font-size: clamp(15px, 2.1vw, 20px);
   font-weight: 600;
+}
+
+@media (max-width: 760px) {
+  .hero { min-height: 380px; }
+  .heroCopy { padding-block-start: 41px; }
+}
+
+@media (max-width: 490px) {
+  .hero { min-height: 327px; }
+  .heroCopy { padding-block-start: 34px; }
+  .heroCopy h1 { font-size: clamp(54px, 14vw, 68px); }
 }
 
 .shoreNotes > p { font-size: 18px; }
