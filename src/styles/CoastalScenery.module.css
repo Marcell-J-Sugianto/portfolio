@@ -24,7 +24,7 @@
     radial-gradient(#532f51 1px, transparent 1.2px) 0 0 / 7px 7px,
     radial-gradient(#fff0db 1px, transparent 1.14px) 2px 4px / 11px 11px;
   position: absolute;
-  inset: 0;
+  inset: var(--scene-top, 0px) 0 0;
   container-type: inline-size;
   overflow: hidden;
   pointer-events: none;

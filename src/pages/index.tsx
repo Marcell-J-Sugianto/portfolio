@@ -82,7 +82,13 @@ export default function Home() {
 
   useEffect(() => {
     const header = headerRef.current;
-    if (!header) return;
+    const main = mainRef.current;
+    if (!header || !main) return;
+
+    // Extend the hero behind the header, including when the navigation wraps.
+    const updateHeroOverlap = () => {
+      main.style.setProperty("--hero-header-height", `${header.getBoundingClientRect().height}px`);
+    };
 
     const links = header.querySelectorAll("a");
     const darkBands = document.querySelectorAll("[data-nav-dark]");
@@ -115,12 +121,16 @@ export default function Home() {
       if (!frame) frame = window.requestAnimationFrame(updateHeader);
     }
 
-    const observer = new ResizeObserver(scheduleUpdate);
+    const observer = new ResizeObserver((entries) => {
+      if (entries.some(({ target }) => target === header)) updateHeroOverlap();
+      scheduleUpdate();
+    });
     observer.observe(header);
-    if (mainRef.current) observer.observe(mainRef.current);
+    observer.observe(main);
     darkBands.forEach((band) => observer.observe(band));
     window.addEventListener("scroll", scheduleUpdate, { passive: true });
     window.addEventListener("resize", scheduleUpdate);
+    updateHeroOverlap();
     updateHeader();
 
     return () => {

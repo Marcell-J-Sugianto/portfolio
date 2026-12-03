@@ -35,6 +35,7 @@
 }
 
 .hero {
+  --scene-top: calc(-1 * var(--hero-header-height, var(--hero-header-fallback, 65px)));
   position: relative;
   isolation: isolate;
   min-height: clamp(385px, 46vw, 555px);
@@ -127,7 +128,7 @@
   position: sticky;
   top: 0;
   z-index: 10;
-  background: var(--header);
+  background: transparent;
   transition: background 180ms ease, box-shadow 180ms ease;
 }
 
@@ -347,7 +348,10 @@
 }
 
 @media (max-width: 490px) {
-  .hero { min-height: 327px; }
+  .hero {
+    --hero-header-fallback: 7.5rem;
+    min-height: 327px;
+  }
   .heroCopy { padding-block-start: 34px; }
   .heroCopy h1 { font-size: clamp(54px, 14vw, 68px); }
 }
