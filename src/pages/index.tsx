@@ -16,11 +16,34 @@ const sections = [
 ];
 
 const stack = [
-  { title: "Frameworks & libraries", tools: ["React", "Next.js", "Express.js", "Tailwind CSS"] },
-  { title: "Cloud & databases", tools: ["AWS", "DynamoDB", "MySQL", "MSSQL"] },
-  { title: "DevOps", tools: ["Ansible", "Terraform", "Docker", "GitHub Actions"] },
-  { title: "Tools", tools: ["Figma", "Claude", "ChatGPT"] },
-  { title: "Other languages", tools: ["Python", "Java", "C#"] },
+  { title: "Frameworks & libraries", tools: [
+    { name: "React", icon: "/stack-icon-light/skill-icons--react-light.svg" },
+    { name: "Next.js", icon: "/stack-icon-light/skill-icons--nextjs-light.svg" },
+    { name: "Express.js", icon: "/stack-icon-light/skill-icons--expressjs-light.svg" },
+    { name: "Tailwind CSS", icon: "/stack-icon-light/skill-icons--tailwindcss-light.svg" },
+  ] },
+  { title: "Cloud & databases", tools: [
+    { name: "AWS", icon: "/stack-icon-light/skill-icons--aws-light.svg" },
+    { name: "DynamoDB", icon: "/stack-icon-light/skill-icons--dynamodb-light.svg" },
+    { name: "MySQL", icon: "/stack-icon-light/skill-icons--mysql-light.svg" },
+    { name: "MSSQL", icon: "/stack-icon-light/mssql-light.svg" },
+  ] },
+  { title: "DevOps", tools: [
+    { name: "Ansible", icon: "/stack-icon-light/skill-icons--ansible.svg" },
+    { name: "Terraform", icon: "/stack-icon-light/skill-icons--terraform-light.svg" },
+    { name: "Docker", icon: "/stack-icon-light/skill-icons--docker.svg" },
+    { name: "GitHub Actions", icon: "/stack-icon-light/skill-icons--githubactions-light.svg" },
+  ] },
+  { title: "Tools", tools: [
+    { name: "Figma", icon: "/stack-icon-light/skill-icons--figma-light.svg" },
+    { name: "Claude", icon: "/stack-icon-light/claude-ai-icon.svg" },
+    { name: "ChatGPT", icon: "/stack-icon-light/chatgpt-light.svg" },
+  ] },
+  { title: "Other languages", tools: [
+    { name: "Python", icon: "/stack-icon-light/skill-icons--python-light.svg" },
+    { name: "Java", icon: "/stack-icon-light/skill-icons--java-light.svg" },
+    { name: "C#", icon: "/stack-icon-light/skill-icons--cs.svg" },
+  ] },
 ];
 
 const milestones = [

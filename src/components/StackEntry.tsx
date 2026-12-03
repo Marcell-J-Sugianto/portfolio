@@ -5,10 +5,10 @@ import styles from "@/styles/StackEntry.module.css";
 
 type StackEntryProps = {
   name: string;
-  icon?: string;
+  icon: string;
 };
 
-export default function StackEntry({ name, icon = "/vercel.svg" }: StackEntryProps) {
+export default function StackEntry({ name, icon }: StackEntryProps) {
   const [pressCount, setPressCount] = useState(0);
 
   return (
