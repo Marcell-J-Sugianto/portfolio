@@ -1,4 +1,24 @@
+@property --coastal-water-depth {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --coastal-tide-progress {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
 .coast {
+  --waterline: 62%;
+  --shoreline: 84%;
+  --shore-angle: 2deg;
+  --tide-period: 6s;
+  --tide-reach: clamp(5px, 1.1cqw, 14px);
+  --coast-grain:
+    radial-gradient(#532f51 1px, transparent 1.2px) 0 0 / 7px 7px,
+    radial-gradient(#fff0db 1px, transparent 1.14px) 2px 4px / 11px 11px;
   position: absolute;
   inset: 0;
   container-type: inline-size;
@@ -9,19 +29,27 @@
 
 .coast > span {
   position: absolute;
-  display: block;
 }
 
-/* The two offset dot patterns give the illustration its printed texture. */
-.coast::after {
+/* Keep the printed grain on the sky and sand, separate from the water. */
+.coast::after,
+.sand::after {
   content: "";
   position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(#532f51 1px, transparent 1.2px) 0 0 / 7px 7px,
-    radial-gradient(#fff0db 1px, transparent 1.14px) 2px 4px / 11px 11px;
+  background: var(--coast-grain);
   opacity: 0.065;
-  mask-image: linear-gradient(transparent, #000 13%, #000 84%, transparent 97%);
+}
+
+.coast::after {
+  inset: 0 0 auto;
+  height: var(--waterline);
+  mask-image: linear-gradient(transparent, #000 21%, #000 95%, transparent);
+}
+
+.sand::after {
+  inset: 0;
+  border-radius: inherit;
+  mask-image: linear-gradient(#000, transparent 45%);
 }
 
 .sun {
@@ -74,36 +102,66 @@
 }
 
 .distantShore {
-  inset: 51% 0 37%;
+  inset: 53% 5% 37% -5%;
   background: #713e58;
   clip-path: polygon(0 0, 6% 9%, 12% 16%, 20% 38%, 25% 66%, 34% 79%, 44% 100%, 0 100%);
 }
 
 .sea {
-  inset: 62% 0 0;
-  background:
-    repeating-linear-gradient(177deg, transparent 0 17px, #d99bb741 17px 19px, transparent 19px 29px),
-    linear-gradient(#795372, var(--coast-sea) 72%, #463651);
+  inset: var(--waterline) 0 0;
+  background: linear-gradient(#795372, var(--coast-sea) 72%, #463651);
 }
 
-.reflection {
-  inset: 62% 7% 2% 54%;
-  background: repeating-linear-gradient(0deg, #fad8a2db 0 2px, #d0929d 3px 4px, transparent 5px 9px);
-  clip-path: polygon(36% 0, 64% 0, 58% 5%, 70% 10%, 52% 18%, 73% 27%, 66% 32%, 86% 39%,
-    78% 44%, 96% 57%, 71% 64%, 95% 72%, 100% 100%, 0 100%, 20% 75%, 5% 64%, 28% 47%,
-    25% 38%, 42% 27%, 25% 18%, 37% 10%, 28% 5%);
+/* The same water depth gives the sand, sea lines, and ripples the same position and curve. */
+.sand,
+.seaLine,
+.ripple {
+  --water-span: calc(var(--shoreline) - var(--waterline) + var(--tide-reach) * var(--coastal-tide-progress));
+  --water-curve: clamp(0, var(--coastal-water-depth), 1);
+  top: calc(var(--waterline) + var(--water-span) * var(--coastal-water-depth));
+  left: -9%;
+  right: -15%;
+  height: 40%;
+  border-radius:
+    calc(57% * var(--water-curve)) calc(93% * var(--water-curve)) 0 0 /
+    calc(59% * var(--water-curve)) calc(93% * var(--water-curve)) 0 0;
+  rotate: calc(var(--shore-angle) * var(--water-curve));
 }
 
-.wave {
-  height: 8%;
-  border-top: 2px solid #fbaeb77d;
-  border-radius: 50%;
-  transform: rotate(3deg);
+.seaLine {
+  /* Keep a little open water between the last line and the foam. */
+  --coastal-water-depth: calc(var(--line-depth) * 0.9);
+  border-top: var(--line-thickness) solid #d99bb729;
+  opacity: calc(0.45 + var(--line-depth) * 0.65);
 }
 
-.waveOne { top: 70%; left: 14%; width: 25%; }
-.waveTwo { top: 76%; left: 7%; width: 29%; }
-.waveThree { top: 77%; left: 34%; width: 17%; }
+.ripple {
+  --ripple-start-width: 0.625px;
+  --ripple-end-width: 7px;
+  border-top: var(--ripple-start-width) solid var(--coast-glow);
+  opacity: 0;
+}
+
+@keyframes rippleToShore {
+  from {
+    --coastal-water-depth: 0;
+    border-top-width: var(--ripple-start-width);
+    opacity: 0.12;
+  }
+
+  /* The wave arrives at high tide, 2.5 tide cycles into its 3-cycle loop. */
+  83.333333% {
+    --coastal-water-depth: 1;
+    border-top-width: var(--ripple-end-width);
+    opacity: 0.75;
+  }
+
+  to {
+    --coastal-water-depth: 1.04;
+    border-top-width: var(--ripple-end-width);
+    opacity: 0;
+  }
+}
 
 .skiff {
   inset: 59% auto auto 39%;
@@ -122,6 +180,12 @@
   }
 }
 
+/* Moving the shoreline lets the water advance and recede below a fixed horizon. */
+@keyframes tideSway {
+  0%, 100% { --coastal-tide-progress: 0; }
+  50% { --coastal-tide-progress: 1; }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .sun::before,
   .sun::after {
@@ -130,7 +194,12 @@
 
   .sun::after { animation-delay: -4s; }
 
-  .skiff { animation: skiffBob 4.5s ease-in-out infinite; }
+  .ripple { animation: rippleToShore calc(3 * var(--tide-period)) ease-in infinite; }
+  .rippleSecond { animation-delay: calc(-1 * var(--tide-period)); }
+  .rippleThird { animation-delay: calc(-2 * var(--tide-period)); }
+
+  .skiff { animation: skiffBob 2.5s ease-in-out infinite; }
+  .coast { animation: tideSway var(--tide-period) ease-in-out infinite; }
 }
 
 .skiff::before,
@@ -153,12 +222,9 @@
 }
 
 .sand {
-  inset: auto -15% -24% -9%;
-  height: 40%;
-  border-radius: 57% 93% 0 0 / 59% 93% 0 0;
+  --coastal-water-depth: 1;
   background: var(--page);
   box-shadow: 0 -5px 0 #ffe8c8, 0 -12px 0 #efb7b488, 0 -18px 0 #f4c7c43d;
-  transform: rotate(2deg);
 }
 
 :global([data-theme="dark"]) .coast { background: var(--hero); }
