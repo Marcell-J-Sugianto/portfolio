@@ -239,7 +239,7 @@ export default function Home() {
             <ProjectEntry
               title="Portfolio Website"
               description="My personal site for sharing what I’ve built, the tools I use and the work I’ve been part of."
-              image={{ src: "/vercel.svg", alt: "", width: 80, height: 69 }}
+              image={{ src: "/projects-light/portfolio.png", alt: "A screenshot of Marcell JS' portfolio site, showing the Hero Section which has an animated beach scene and a text that says \"Marcell JS. Web developer in Melbourne\"", width: 2599, height: 1599 }}
               tags={["Next.js", "TypeScript", "Portfolio"]}
               liveSiteUrl="https://example.com/"
               githubRepoUrl="https://github.com/example/portfolio"
