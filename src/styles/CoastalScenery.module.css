@@ -11,6 +11,9 @@
 }
 
 .coast {
+  --sun-right: 16%;
+  --sun-width: clamp(94px, 19cqw, 228px);
+  --sun-center: calc(100% - var(--sun-right) - var(--sun-width) / 2);
   --waterline: 62%;
   --shoreline: 84%;
   --shore-angle: 2deg;
@@ -54,8 +57,8 @@
 
 .sun {
   top: 31%;
-  right: 16%;
-  width: clamp(94px, 19cqw, 228px);
+  right: var(--sun-right);
+  width: var(--sun-width);
   aspect-ratio: 1;
   border-radius: 50%;
   background: var(--coast-sun);
@@ -109,7 +112,10 @@
 
 .sea {
   inset: var(--waterline) 0 0;
-  background: linear-gradient(#795372, var(--coast-sea) 72%, #463651);
+  background:
+    radial-gradient(ellipse 13% 60% at var(--sun-center) 2%,
+      color-mix(in srgb, var(--coast-glow) 40%, transparent), transparent 100%),
+    linear-gradient(#795372, var(--coast-sea) 72%, #463651);
 }
 
 /* The same water depth gives the sand, sea lines, and ripples the same position and curve. */
@@ -131,8 +137,27 @@
 .seaLine {
   /* Keep a little open water between the last line and the foam. */
   --coastal-water-depth: calc(var(--line-depth) * 0.9);
+  --line-opacity: calc(45% + 65% * var(--line-depth));
   border-top: var(--line-thickness) solid #d99bb729;
-  opacity: calc(0.45 + var(--line-depth) * 0.65);
+  opacity: var(--line-opacity);
+}
+
+@supports (mask-composite: exclude) {
+  .seaLine {
+    --reflection-strength: clamp(0%, calc(90% - 100% * var(--line-depth)), 100%);
+    /* The line sits 9% left of the scene and spans 124% of its width. */
+    --line-sun-center: calc((var(--sun-center) + 9%) / 1.24);
+    border-top-color: transparent;
+    opacity: 1;
+    background:
+      radial-gradient(ellipse clamp(48px, 14cqw, 220px) 150% at var(--line-sun-center) 0%,
+        color-mix(in srgb, var(--coast-sun) var(--reflection-strength), transparent) 0% 22%,
+        color-mix(in srgb, var(--coast-glow) calc(var(--reflection-strength) * 0.85), transparent) 53%,
+        transparent 100%),
+      color-mix(in srgb, #d99bb729 var(--line-opacity), transparent);
+    mask: linear-gradient(#000 0 0) padding-box, linear-gradient(#000 0 0);
+    mask-composite: exclude;
+  }
 }
 
 .ripple {
@@ -234,11 +259,13 @@
 }
 
 @media (max-width: 760px) {
-  .sun { top: 40%; right: 15%; width: 26cqw; }
+  .coast { --sun-right: 15%; --sun-width: 26cqw; }
+  .sun { top: 40%; }
 }
 
 @media (max-width: 490px) {
-  .sun { top: 37%; right: 18%; width: clamp(86px, 26cqw, 116px); }
+  .coast { --sun-right: 18%; --sun-width: clamp(86px, 26cqw, 116px); }
+  .sun { top: 37%; }
   .cloud { height: 6%; }
 }
 
