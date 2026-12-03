@@ -88,14 +88,49 @@
 
 .cloud {
   height: 4%;
+  opacity: 0.84;
   background: #ffddbdad;
   clip-path: polygon(0% 84%, 9% 48%, 22% 51%, 26% 24%, 40% 18%, 55% 32%,
     60% 13%, 74% 12%, 83% 37%, 96% 43%, 100% 69%, 93% 82%, 69% 88%, 61% 78%, 27% 94%, 12% 83%);
 }
 
-.cloudOne { top: 28%; left: 2%; width: 24%; }
-.cloudTwo { top: 39%; left: 22%; width: 21%; transform: scaleX(-1); background: #f7a49b; }
-.cloudThree { top: 50%; right: 4%; width: 48%; background: #f5b5a2; }
+.cloudOne {
+  --cloud-duration: 108s;
+  --cloud-delay: -22.5s;
+  top: 14%;
+  left: 2%;
+  width: 24%;
+}
+
+.cloudTwo {
+  --cloud-duration: 360s;
+  --cloud-delay: -127.67s;
+  top: 38%;
+  left: 22%;
+  width: 21%;
+  transform: scaleX(-1);
+  background: #f7a49b;
+}
+
+.cloudThree {
+  --cloud-duration: 158s;
+  --cloud-delay: -102.25s;
+  top: 45%;
+  right: 4%;
+  width: 48%;
+  background: #f5b5a2;
+}
+
+.fastCloudSecond { --cloud-delay: -58.5s; top: 49%; left: 43%; }
+.fastCloudThird { --cloud-delay: -94.5s; top: 31%; left: 84%; }
+.mediumCloudSecond { --cloud-delay: -23.25s; top: 24%; left: -26%; right: auto; }
+.slowCloudSecond { --cloud-delay: -307.67s; top: 55%; left: 82%; }
+
+@keyframes cloudDrift {
+  from { translate: 0 0; }
+  /* Travel the scene width plus the cloud's own width before wrapping. */
+  to { translate: calc(-100cqw - 100%) 0; }
+}
 
 .headland {
   inset: 44% 0 34%;
@@ -212,6 +247,12 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .cloud {
+    left: 100%;
+    right: auto;
+    animation: cloudDrift var(--cloud-duration) linear var(--cloud-delay) infinite reverse;
+  }
+
   .sun::before,
   .sun::after {
     animation: sunRadiate 8s ease-out infinite;

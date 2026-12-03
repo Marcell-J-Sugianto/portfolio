@@ -19,8 +19,11 @@ export default function CoastalScenery() {
     <div className={styles.coast} aria-hidden="true">
       <span className={styles.sun} />
       <span className={`${styles.cloud} ${styles.cloudOne}`} />
+      <span className={`${styles.cloud} ${styles.cloudOne} ${styles.fastCloudThird}`} />
       <span className={`${styles.cloud} ${styles.cloudTwo}`} />
+      <span className={`${styles.cloud} ${styles.cloudTwo} ${styles.slowCloudSecond}`} />
       <span className={`${styles.cloud} ${styles.cloudThree}`} />
+      <span className={`${styles.cloud} ${styles.cloudThree} ${styles.mediumCloudSecond}`} />
       <span className={styles.headland} />
       <span className={styles.sea} />
       {seaLines.map(({ index, depth, thickness }) => (
@@ -34,6 +37,7 @@ export default function CoastalScenery() {
       <span className={`${styles.ripple} ${styles.rippleSecond}`} />
       <span className={`${styles.ripple} ${styles.rippleThird}`} />
       <span className={styles.distantShore} />
+      <span className={`${styles.cloud} ${styles.cloudOne} ${styles.fastCloudSecond}`} />
       <span className={styles.skiff} />
       <span className={styles.sand} />
     </div>
