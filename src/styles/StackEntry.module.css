@@ -22,9 +22,7 @@
 }
 
 .icon {
-  padding: 4px;
   object-fit: contain;
-  background: var(--placeholder);
   border-radius: 0.35rem;
   transform-origin: center bottom;
   transition: transform 180ms ease;

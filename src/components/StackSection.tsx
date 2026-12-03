@@ -3,7 +3,7 @@ import styles from "@/styles/StackSection.module.css";
 
 type StackSectionProps = {
   title: string;
-  tools: string[];
+  tools: { name: string; icon: string }[];
   className?: string;
 };
 
@@ -12,7 +12,7 @@ export default function StackSection({ title, tools, className }: StackSectionPr
     <section className={[styles.section, className].filter(Boolean).join(" ")}>
       <h3>{title}</h3>
       <ul className={styles.tools}>
-        {tools.map((tool) => <StackEntry key={tool} name={tool} />)}
+        {tools.map(({ name, icon }) => <StackEntry key={name} name={name} icon={icon} />)}
       </ul>
     </section>
   );
