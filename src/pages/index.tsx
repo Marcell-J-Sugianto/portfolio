@@ -195,7 +195,10 @@ export default function Home() {
           </div>
 
           <div className={styles.shell + " " + styles.shoreNotes}>
-            <p>Give me the beach over the mountains any day. I studied IT at RMIT and plan to pursue a Master’s in AI.</p>
+            <p>
+              <b>Hi, My name is Marcell!</b> <br />
+              I studied IT at RMIT and plan to pursue a Master’s in AI. I’m confident in frontend and comfortable with backend, yet still eager to learn more.
+            </p>
             <figure>
               <blockquote>“Whatever you do, work at it with all your heart, as working for the Lord, not for human masters.”</blockquote>
               <figcaption>Colossians 3:23 (NIV)</figcaption>
@@ -239,7 +242,7 @@ export default function Home() {
             <ProjectEntry
               title="Portfolio Website"
               description="My personal site for sharing what I’ve built, the tools I use and the work I’ve been part of."
-              image={{ src: "/vercel.svg", alt: "", width: 80, height: 69 }}
+              image={{ src: "/projects-light/portfolio.png", alt: "A screenshot of Marcell JS' portfolio site, showing the Hero Section which has an animated beach scene and a text that says \"Marcell JS. Web developer in Melbourne\"", width: 2599, height: 1599 }}
               tags={["Next.js", "TypeScript", "Portfolio"]}
               liveSiteUrl="https://example.com/"
               githubRepoUrl="https://github.com/example/portfolio"
