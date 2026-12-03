@@ -1,7 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  reactCompiler: false,
+  /* config options here */
+  basePath: "/portfolio",
+  reactCompiler: true,
   reactStrictMode: true,
 };
 

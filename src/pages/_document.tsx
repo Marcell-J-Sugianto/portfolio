@@ -1,10 +1,12 @@
-import { Head, Html, Main, NextScript } from "next/document";
+import { Html, Head, Main, NextScript } from "next/document";
 
 export default function Document() {
   return (
-    <Html lang="en-AU">
-      <Head />
-      <body>
+    <Html lang="en">
+      <Head>
+        <link rel="icon" href="/portfolio/favicon.svg" sizes="any" />
+      </Head>
+      <body className="antialiased">
         <Main />
         <NextScript />
       </body>
