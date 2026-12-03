@@ -195,7 +195,10 @@ export default function Home() {
           </div>
 
           <div className={styles.shell + " " + styles.shoreNotes}>
-            <p>Give me the beach over the mountains any day. I studied IT at RMIT and plan to pursue a Master’s in AI.</p>
+            <p>
+              <b>Hi, My name is Marcell!</b> <br />
+              I studied IT at RMIT and plan to pursue a Master’s in AI. I’m confident in frontend and comfortable with backend, yet still eager to learn more.
+            </p>
             <figure>
               <blockquote>“Whatever you do, work at it with all your heart, as working for the Lord, not for human masters.”</blockquote>
               <figcaption>Colossians 3:23 (NIV)</figcaption>
