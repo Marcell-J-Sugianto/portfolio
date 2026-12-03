@@ -1,0 +1,43 @@
+.link {
+  display: inline-flex;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding-inline: 0.25rem;
+  border-radius: 0.3rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.3;
+  text-decoration: none;
+}
+
+.circle {
+  display: grid;
+  flex: none;
+  width: 2rem;
+  aspect-ratio: 1;
+  place-items: center;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  color: var(--accent);
+}
+
+.icon {
+  width: 1rem;
+  aspect-ratio: 1;
+  background: currentColor;
+  mask: center / contain no-repeat;
+  forced-color-adjust: none;
+}
+
+.link:is(:hover, :focus-visible) .circle {
+  background: var(--accent);
+  color: var(--surface);
+}
+
+.link:is(:hover, :focus-visible) .label {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}

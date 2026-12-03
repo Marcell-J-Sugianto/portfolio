@@ -1,170 +1,270 @@
-import Navbar from "@/components/Navbar";
-import CardSection from "@/components/CardSection";
-import StackSection from "@/components/StackSection";
-import ExperienceCard from "@/components/ExperienceCard";
-import ProjectCard from "@/components/ProjectCard";
-import Box from "@/components/Box";
-import Footer from "@/components/Footer";
-
-import { useRouter } from "next/router";
 import Head from "next/head";
-import type { GetStaticProps, InferGetStaticPropsType } from "next";
-import stacks from "@/generated/stackLogos.json";
-import ActionButton from "@/components/ActionButton";
-import IconCv from "@/../public/icons/cv.svg";
-import IconGuestbook from "@/../public/icons/guestbook.svg";
+import { useEffect, useRef } from "react";
 
-import { cn } from "@/lib/utils";
+import CoastalScenery from "@/components/CoastalScenery";
+import ExperienceEntry from "@/components/ExperienceEntry";
+import NavLink from "@/components/NavLink";
+import ProjectEntry from "@/components/ProjectEntry";
+import StackSection from "@/components/StackSection";
+import styles from "@/styles/Home.module.css";
 
-interface HomeProps {
-  stacks: string[];
+const sections = [
+  { id: "welcome", title: "Welcome" },
+  { id: "stack", title: "My Stack" },
+  { id: "experience", title: "Experience" },
+  { id: "projects", title: "Projects" },
+];
+
+const stack = [
+  { title: "Frameworks & libraries", tools: [
+    { name: "React", icon: "/stack-icon-light/skill-icons--react-light.svg" },
+    { name: "Next.js", icon: "/stack-icon-light/skill-icons--nextjs-light.svg" },
+    { name: "Express.js", icon: "/stack-icon-light/skill-icons--expressjs-light.svg" },
+    { name: "Tailwind CSS", icon: "/stack-icon-light/skill-icons--tailwindcss-light.svg" },
+  ] },
+  { title: "Cloud & databases", tools: [
+    { name: "AWS", icon: "/stack-icon-light/skill-icons--aws-light.svg" },
+    { name: "DynamoDB", icon: "/stack-icon-light/skill-icons--dynamodb-light.svg" },
+    { name: "MySQL", icon: "/stack-icon-light/skill-icons--mysql-light.svg" },
+    { name: "MSSQL", icon: "/stack-icon-light/mssql-light.svg" },
+  ] },
+  { title: "DevOps", tools: [
+    { name: "Ansible", icon: "/stack-icon-light/skill-icons--ansible.svg" },
+    { name: "Terraform", icon: "/stack-icon-light/skill-icons--terraform-light.svg" },
+    { name: "Docker", icon: "/stack-icon-light/skill-icons--docker.svg" },
+    { name: "GitHub Actions", icon: "/stack-icon-light/skill-icons--githubactions-light.svg" },
+  ] },
+  { title: "Tools", tools: [
+    { name: "Figma", icon: "/stack-icon-light/skill-icons--figma-light.svg" },
+    { name: "Claude", icon: "/stack-icon-light/claude-ai-icon.svg" },
+    { name: "ChatGPT", icon: "/stack-icon-light/chatgpt-light.svg" },
+  ] },
+  { title: "Other languages", tools: [
+    { name: "Python", icon: "/stack-icon-light/skill-icons--python-light.svg" },
+    { name: "Java", icon: "/stack-icon-light/skill-icons--java-light.svg" },
+    { name: "C#", icon: "/stack-icon-light/skill-icons--cs.svg" },
+  ] },
+];
+
+const milestones = [
+  {
+    date: "Since 2025",
+    title: "RMIT Peer Mentor",
+    organisation: "RMIT University",
+    description: "Helping students with Web Programming A, Programming A and Database Concepts A.",
+  },
+  {
+    date: "2025",
+    title: "2nd place nationally",
+    organisation: "WorldSkills Australia",
+    description: "National Web Design & Development Competition, representing Team Victoria.",
+    image: { src: "/vercel.svg", alt: "" },
+    paired: true,
+  },
+  {
+    date: "2024",
+    title: "3rd place regionally",
+    organisation: "WorldSkills Australia",
+    description: "Regional Web Design & Development Competition.",
+    image: { src: "/vercel.svg", alt: "" },
+    paired: true,
+  },
+];
+
+function HeaderLink({ href, label }: { href: string; label: string }) {
+  return (
+    <a className={styles.headerLink} href={href}>
+      <span>{label}</span>
+      <span className={styles.sandText} aria-hidden="true">{label}</span>
+    </a>
+  );
 }
 
-// The build-generated manifest keeps filesystem access out of the deployed Worker.
-export const getStaticProps: GetStaticProps<HomeProps> = async () => {
-  return { props: { stacks } };
-};
+function darkBandMask(top: number, bottom: number) {
+  return `linear-gradient(
+    to bottom,
+    transparent calc(${top}px - var(--nav-fade-edge)),
+    rgb(0 0 0 / 8%) calc(${top}px - var(--nav-fade-outer)),
+    rgb(0 0 0 / 25%) calc(${top}px - var(--nav-fade-inner)),
+    rgb(0 0 0 / 50%) ${top}px,
+    rgb(0 0 0 / 75%) calc(${top}px + var(--nav-fade-inner)),
+    rgb(0 0 0 / 92%) calc(${top}px + var(--nav-fade-outer)),
+    black calc(${top}px + var(--nav-fade-edge)) calc(${bottom}px - var(--nav-fade-edge)),
+    rgb(0 0 0 / 92%) calc(${bottom}px - var(--nav-fade-outer)),
+    rgb(0 0 0 / 75%) calc(${bottom}px - var(--nav-fade-inner)),
+    rgb(0 0 0 / 50%) ${bottom}px,
+    rgb(0 0 0 / 25%) calc(${bottom}px + var(--nav-fade-inner)),
+    rgb(0 0 0 / 8%) calc(${bottom}px + var(--nav-fade-outer)),
+    transparent calc(${bottom}px + var(--nav-fade-edge))
+  )`;
+}
 
-export default function Home({
-  stacks,
-}: InferGetStaticPropsType<typeof getStaticProps>) {
-  const router = useRouter();
+export default function Home() {
+  const headerRef = useRef<HTMLElement>(null);
+  const mainRef = useRef<HTMLElement>(null);
 
-  const downloadCv = () => {
-    console.log("Downloading CV...");
-    const link = document.createElement("a");
-    link.href = `${router.basePath}/cv/MarcellJoeSugianto_CV.pdf`;
-    link.download = "MarcellJoeSugianto_CV.pdf";
-    link.click();
-  };
+  useEffect(() => {
+    const header = headerRef.current;
+    const main = mainRef.current;
+    if (!header || !main) return;
+
+    // Extend the hero behind the header, including when the navigation wraps.
+    const updateHeroOverlap = () => {
+      main.style.setProperty("--hero-header-height", `${header.getBoundingClientRect().height}px`);
+    };
+
+    const links = header.querySelectorAll("a");
+    const darkBands = document.querySelectorAll("[data-nav-dark]");
+    let frame = 0;
+
+    function updateHeader() {
+      frame = 0;
+      if (!header) return;
+
+      const scrolled = window.scrollY > 0;
+      header.toggleAttribute("data-scrolled", scrolled);
+      if (!scrolled) return;
+
+      const { top, height } = header.getBoundingClientRect();
+      const masks = Array.from(darkBands, (band) => {
+        const bounds = band.getBoundingClientRect();
+        return darkBandMask(bounds.top - top, bounds.bottom - top);
+      });
+      const offsets = Array.from(links, (link) => top - link.getBoundingClientRect().top);
+
+      // Each link samples the same blurred section boundaries, even when the nav wraps.
+      header.style.setProperty("--nav-band-mask", masks.join(", "));
+      header.style.setProperty("--nav-mask-height", `${height}px`);
+      links.forEach((link, index) => {
+        link.style.setProperty("--nav-mask-offset", `${offsets[index]}px`);
+      });
+    }
+
+    function scheduleUpdate() {
+      if (!frame) frame = window.requestAnimationFrame(updateHeader);
+    }
+
+    const observer = new ResizeObserver((entries) => {
+      if (entries.some(({ target }) => target === header)) updateHeroOverlap();
+      scheduleUpdate();
+    });
+    observer.observe(header);
+    observer.observe(main);
+    darkBands.forEach((band) => observer.observe(band));
+    window.addEventListener("scroll", scheduleUpdate, { passive: true });
+    window.addEventListener("resize", scheduleUpdate);
+    updateHeroOverlap();
+    updateHeader();
+
+    return () => {
+      observer.disconnect();
+      window.cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", scheduleUpdate);
+      window.removeEventListener("resize", scheduleUpdate);
+    };
+  }, []);
 
   return (
     <>
       <Head>
         <title>Marcell JS | Portfolio</title>
+        <meta name="description" content="The portfolio of Marcell JS, a web developer in Melbourne." />
       </Head>
-      <Navbar />
-      <main className="w-full flex justify-center">
-        <div className="w-full max-w-[1024] p-[10px] flex flex-col gap-[20px]">
-          <section id="home" className="w-full scroll-mt-[80px]">
-            <h1>Welcome <span className="bob-element">🙌</span></h1>
 
-            <div className={cn(
-              "w-full",
-              "grid min-w-0 grid-cols-1",
-              "lg:grid-cols-[minmax(0,1fr)_minmax(0,386px)]",
-              "gap-[25px]"
-            )}>
-              <Box>
-                <div className="flex h-full flex-col">
-                  <h2 className="font-fira-sans">I'm Marcell JS</h2>
+      <a className={styles.skip} href="#main">Skip to content</a>
 
-                  <p>
-                    ...or just Marcell for short!<br /><br />
-
-                    I just finished my Bachelor’s in IT at RMIT, and soon will take my Master’s degree in AI in 2027. My skillsets are primarily focused on full stack web development. I’m confident in frontend and comfortable with backend, yet still eager to learn more.<br /><br />
-
-                    I’m currently looking for a web related part-time or an internship to both apply and expand my skillset.
-                  </p>
-                  <div className="mt-auto grid grid-cols-1 gap-[15px] pt-[20px]">
-                    <ActionButton
-                      onClick={downloadCv}
-                      maskSrc={IconCv}
-                      label="Get my CV"
-                    />
-                    {/* <ActionButton
-                      onClick={() => router.push("/guestbook")}
-                      maskSrc={IconGuestbook}
-                      label="Guestbook"
-                    /> */}
-                  </div>
-                </div>
-              </Box>
-              <Box>
-                <CardSection />
-              </Box>
-            </div>
-          </section>
-
-          <section id="stack" className="w-full scroll-mt-[80px]">
-              <h1>My Stack</h1>
-
-              <StackSection stacks={stacks} />
-          </section>
-
-          <section id="experience" className="w-full scroll-mt-[80px]">
-              <h1>Experience</h1>
-
-              <Box>
-                <div className="flex flex-col gap-[25px]">
-                  <ExperienceCard 
-                  title="UX Designer"
-                  year={ 2026 }
-                  subtitle="Capstone Project: AI System & Agentic in muru-D"
-                  place="RMIT University & Telstra muru-D"
-                  tags={[
-                    "UI/UX",
-                    "AI",
-                  ]}/>
-
-                  <ExperienceCard 
-                  title="RMIT Peer Mentor"
-                  year={ 2025 }
-                  subtitle="Web Programming A, Programming A and Database Concepts A"
-                  place="RMIT University"
-                  tags={[
-                    "Web Developing",
-                    "Database",
-                    "Java",
-                  ]}/>
-
-                  <ExperienceCard 
-                  title="2nd Place Winner"
-                  year={ 2025 }
-                  subtitle="WorldSkills National Competition in Web Design and Development"
-                  place="WorldSkills Australia"
-                  tags={[
-                    "Frontend",
-                    "Backend",
-                    "PHP",
-                    "MySQL",
-                    "API Development",
-                  ]}/>
-
-                  
-                  <ExperienceCard 
-                  title="3rd Place Winner"
-                  year={ 2024 }
-                  subtitle="WorldSkills Regional Competition in Web Design and Development"
-                  place="WorldSkills Australia"
-                  tags={[
-                    "Frontend",
-                    "PHP",
-                    "MySQL",
-                  ]}/>
-                </div>
-              </Box>
-          </section>
-
-          <section id="projects" className="w-full scroll-mt-[80px]">
-              <h1>Projects</h1>
-
-              <Box>
-                <div className="flex flex-col gap-[25px]">
-                  <ProjectCard
-                    screenshot={`${router.basePath}/projects/portfolio.png`}
-                    githubUrl="https://github.com/Marcell-J-Sugianto"
-                    projectUrl="https://marcell-js.com/portfolio"
-                    title="Portfolio Website"
-                    description="A personal portfolio showcasing my experience, technical skills, and selected projects."
-                    tags={["Next.js", "React", "Tailwind CSS"]}
-                  />
-                </div>
-              </Box>
-          </section>
+      <header ref={headerRef} className={styles.headerBar}>
+        <div className={styles.shell + " " + styles.header}>
+          <HeaderLink href="#welcome" label="Marcell JS" />
+          <nav aria-label="Portfolio sections">
+            {sections.map(({ id, title }) => (
+              <NavLink key={id} href={`#${id}`} label={title} />
+            ))}
+          </nav>
         </div>
+      </header>
+
+      <main ref={mainRef} id="main" tabIndex={-1}>
+        <section id="welcome" aria-labelledby="welcome-title">
+          <div className={styles.hero}>
+            <CoastalScenery />
+            <div className={styles.shell + " " + styles.heroCopy}>
+              <h1 id="welcome-title">Marcell <em>JS.</em></h1>
+              <p>Web developer in Melbourne</p>
+            </div>
+          </div>
+
+          <div className={styles.shell + " " + styles.shoreNotes}>
+            <p>
+              <b>Hi, My name is Marcell!</b> <br />
+              I studied IT at RMIT and plan to pursue a Master’s in AI. I’m confident in frontend and comfortable with backend, yet still eager to learn more.
+            </p>
+            <figure>
+              <blockquote>“Whatever you do, work at it with all your heart, as working for the Lord, not for human masters.”</blockquote>
+              <figcaption>Colossians 3:23 (NIV)</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section id="stack" className={styles.shell + " " + styles.section} aria-labelledby="stack-title">
+          <h2 id="stack-title">My Stack</h2>
+          <div className={styles.stackGroups}>
+            {stack.map(({ title, tools }) => (
+              <StackSection key={title} title={title} tools={tools} className={styles.stackGroup} />
+            ))}
+          </div>
+        </section>
+
+        <section id="experience" className={styles.band} aria-labelledby="experience-title" data-nav-dark>
+          <div className={styles.shell + " " + styles.section}>
+            <h2 id="experience-title">Experience</h2>
+            <ExperienceEntry
+              date="2026"
+              title="UX Designer"
+              organisation="RMIT × Telstra muru-D"
+              description="Helped design an internal tool that takes an idea from evaluation to an early HTML prototype."
+              tags={["s"]}
+            />
+
+            <ul className={styles.timeline} aria-label="Earlier experience">
+              {milestones.map(({ date, title, organisation, description, image, paired }) => (
+                <li key={title} className={paired ? styles.timelineHalf : undefined}>
+                  <ExperienceEntry date={date} title={title} organisation={organisation} description={description} image={image} />
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        <section id="projects" className={styles.shell + " " + styles.section} aria-labelledby="projects-title">
+          <div className={styles.project}>
+            <h2 id="projects-title">Projects</h2>
+            <ProjectEntry
+              title="Portfolio Website"
+              description="My personal site for sharing what I’ve built, the tools I use and the work I’ve been part of."
+              image={{ src: "/projects-light/portfolio.png", alt: "A screenshot of Marcell JS' portfolio site, showing the Hero Section which has an animated beach scene and a text that says \"Marcell JS. Web developer in Melbourne\"", width: 2599, height: 1599 }}
+              tags={["Next.js", "TypeScript", "Portfolio"]}
+              liveSiteUrl="https://example.com/"
+              githubRepoUrl="https://github.com/example/portfolio"
+            />
+          </div>
+        </section>
       </main>
-      <Footer />
+
+      <footer className={styles.band} data-nav-dark>
+        <div className={styles.shell + " " + styles.footer}>
+          <div>
+            <h2>Drop me a line.</h2>
+            <nav aria-label="Contact">
+              <a href="mailto:marcelloesugianto@gmail.com">Email</a>
+              <a href="https://github.com/Marcell-J-Sugianto">GitHub</a>
+              <a href="https://www.linkedin.com/in/marcell-sugianto-135a9a338/">LinkedIn</a>
+            </nav>
+          </div>
+          <a href="#welcome">Back to top</a>
+        </div>
+      </footer>
     </>
   );
 }
+
