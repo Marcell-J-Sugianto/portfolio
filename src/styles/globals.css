@@ -22,7 +22,6 @@
   --placeholder: #534162;
   --accent: #7c354d;
   --quote: #5e3752;
-  --header: var(--coast-sky);
   --hero: linear-gradient(180deg, var(--coast-sky), #ffc1a0 58%, var(--coast-glow));
   --dusk: #473450;
   --ocean: #3a365f;
@@ -37,7 +36,6 @@
   --placeholder: #534162;
   --accent: var(--coast-glow);
   --quote: #f2c5cf;
-  --header: #473450;
   --hero: linear-gradient(180deg, #473450, #713e58 58%, #534162);
   --dusk: #382b43;
   --ocean: #302c50;
