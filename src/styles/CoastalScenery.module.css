@@ -16,7 +16,8 @@
   --sun-center: calc(100% - var(--sun-right) - var(--sun-width) / 2);
   --waterline: 62%;
   --shoreline: 84%;
-  --shore-angle: 2deg;
+  /* Cap the vertical drop so the wide end of the beach clears the hero’s bottom edge. */
+  --shore-angle: min(2deg, atan2(22px, 50cqw));
   --tide-period: 6s;
   --tide-reach: clamp(5px, 1.1cqw, 14px);
   --coast-grain:
@@ -173,7 +174,8 @@
   /* Keep a little open water between the last line and the foam. */
   --coastal-water-depth: calc(var(--line-depth) * 0.9);
   --line-opacity: calc(45% + 65% * var(--line-depth));
-  border-top: var(--line-thickness) solid #d99bb729;
+  /* A full border keeps the curved corners from tapering into zero-width sides. */
+  border: var(--line-thickness) solid #d99bb729;
   opacity: var(--line-opacity);
 }
 
@@ -182,7 +184,7 @@
     --reflection-strength: clamp(0%, calc(90% - 100% * var(--line-depth)), 100%);
     /* The line sits 9% left of the scene and spans 124% of its width. */
     --line-sun-center: calc((var(--sun-center) + 9%) / 1.24);
-    border-top-color: transparent;
+    border-color: transparent;
     opacity: 1;
     background:
       radial-gradient(ellipse clamp(48px, 14cqw, 220px) 150% at var(--line-sun-center) 0%,
@@ -198,27 +200,27 @@
 .ripple {
   --ripple-start-width: 0.625px;
   --ripple-end-width: 7px;
-  border-top: var(--ripple-start-width) solid var(--coast-glow);
+  border: var(--ripple-start-width) solid var(--coast-glow);
   opacity: 0;
 }
 
 @keyframes rippleToShore {
   from {
     --coastal-water-depth: 0;
-    border-top-width: var(--ripple-start-width);
+    border-width: var(--ripple-start-width);
     opacity: 0.12;
   }
 
   /* The wave arrives at high tide, 2.5 tide cycles into its 3-cycle loop. */
   83.333333% {
     --coastal-water-depth: 1;
-    border-top-width: var(--ripple-end-width);
+    border-width: var(--ripple-end-width);
     opacity: 0.75;
   }
 
   to {
     --coastal-water-depth: 1.04;
-    border-top-width: var(--ripple-end-width);
+    border-width: var(--ripple-end-width);
     opacity: 0;
   }
 }
