@@ -24,6 +24,32 @@
   color: var(--accent);
 }
 
+.label { position: relative; white-space: nowrap; }
+.boldReveal {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(-2px 100% -2px 0);
+  pointer-events: none;
+}
+.bold {
+  display: block;
+  width: max-content;
+  white-space: nowrap;
+  font-weight: 700;
+  transform: scaleX(var(--bold-scale, 1));
+  transform-origin: left;
+}
+.label::before, .label::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.2em;
+  background: currentColor;
+}
+.label::before { height: 1px; }
+.label::after { height: 2px; transform: scaleX(0); transform-origin: left; }
+
 .icon {
   width: 1rem;
   aspect-ratio: 1;
@@ -37,7 +63,11 @@
   color: var(--surface);
 }
 
-.link:is(:hover, :focus-visible) .label {
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
+.link:is(:hover, :focus-visible) .boldReveal { clip-path: inset(-2px 0% -2px 0); }
+.link:is(:hover, :focus-visible) .label::after { transform: scaleX(1); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .circle { transition: color 180ms ease, background-color 180ms ease; }
+  .link:is(:hover, :focus-visible) .boldReveal { transition: clip-path 180ms linear; }
+  .link:is(:hover, :focus-visible) .label::after { transition: transform 180ms linear; }
 }
