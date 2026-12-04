@@ -42,7 +42,7 @@ export default function IconButton({
   }, [label, showLabel]);
 
   return (
-    <a className={styles.link} href={href} aria-label={showLabel ? undefined : label}>
+    <a className={styles.link} href={href} target={href.startsWith("#") ? undefined : "_blank"} rel={href.startsWith("#") ? undefined : "noopener noreferrer"} aria-label={showLabel ? undefined : label}>
       <span className={styles.circle} aria-hidden="true">
         <span className={styles.icon} style={{ maskImage: `url("${maskSrc}")` }} />
       </span>

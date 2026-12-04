@@ -43,7 +43,7 @@ export default function NavLink({ href, label }: NavLinkProps) {
   }, [label]);
 
   return (
-    <a ref={linkRef} className={styles.headerLink} href={href}>
+    <a ref={linkRef} className={styles.headerLink} href={href} target={href.startsWith("#") ? undefined : "_blank"} rel={href.startsWith("#") ? undefined : "noopener noreferrer"}>
       <span ref={labelRef} className={styles.navLabel}>
         {label}
         <span className={styles.navBoldReveal} aria-hidden="true">
