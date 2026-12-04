@@ -419,6 +419,15 @@
   margin-left: -0.25rem;
 }
 
+.cvLink {
+  display: inline-block;
+  margin-top: 0.35rem;
+  color: var(--accent);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-underline-offset: 0.2em;
+}
+
 @media (max-width: 47.999rem) {
   .welcomeCopy > p {
     margin-inline: auto;
@@ -427,6 +436,7 @@
   }
 
   .welcomeContacts { justify-content: center; margin-left: 0; }
+  .welcomeCopy { text-align: center; }
 
   .shoreNotes figure {
     max-width: 32ch;

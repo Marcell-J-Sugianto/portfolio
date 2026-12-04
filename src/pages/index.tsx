@@ -238,6 +238,7 @@ export default function Home() {
                 <IconButton href="https://www.linkedin.com/in/marcell-sugianto-135a9a338/" maskSrc="/icons/linkedin.svg" label="LinkedIn" />
                 <IconButton href="https://github.com/Marcell-J-Sugianto" maskSrc="/icons/github.svg" label="GitHub" />
               </nav>
+              <a className={styles.cvLink} href="/cv/MarcellJoeSugianto_CV.pdf" download>Download CV</a>
             </div>
             <figure>
               <blockquote>“Whatever you do, work at it with all your heart, as working for the Lord, not for human masters.”</blockquote>
