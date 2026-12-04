@@ -6,6 +6,7 @@ import ExperienceEntry from "@/components/ExperienceEntry";
 import NavLink from "@/components/NavLink";
 import ProjectEntry from "@/components/ProjectEntry";
 import StackSection from "@/components/StackSection";
+import ThemeToggle from "@/components/ThemeToggle";
 import styles from "@/styles/Home.module.css";
 
 const sections = [
@@ -17,32 +18,32 @@ const sections = [
 
 const stack = [
   { title: "Frameworks & libraries", tools: [
-    { name: "React", icon: "/stack-icon-light/skill-icons--react-light.svg" },
-    { name: "Next.js", icon: "/stack-icon-light/skill-icons--nextjs-light.svg" },
-    { name: "Express.js", icon: "/stack-icon-light/skill-icons--expressjs-light.svg" },
-    { name: "Tailwind CSS", icon: "/stack-icon-light/skill-icons--tailwindcss-light.svg" },
+    { name: "React", icon: "skill-icons--react" },
+    { name: "Next.js", icon: "skill-icons--nextjs" },
+    { name: "Express.js", icon: "skill-icons--expressjs" },
+    { name: "Tailwind CSS", icon: "skill-icons--tailwindcss" },
   ] },
   { title: "Cloud & databases", tools: [
-    { name: "AWS", icon: "/stack-icon-light/skill-icons--aws-light.svg" },
-    { name: "DynamoDB", icon: "/stack-icon-light/skill-icons--dynamodb-light.svg" },
-    { name: "MySQL", icon: "/stack-icon-light/skill-icons--mysql-light.svg" },
-    { name: "MSSQL", icon: "/stack-icon-light/mssql-light.svg" },
+    { name: "AWS", icon: "skill-icons--aws" },
+    { name: "DynamoDB", icon: "skill-icons--dynamodb" },
+    { name: "MySQL", icon: "skill-icons--mysql" },
+    { name: "MSSQL", icon: "mssql" },
   ] },
   { title: "DevOps", tools: [
-    { name: "Ansible", icon: "/stack-icon-light/skill-icons--ansible.svg" },
-    { name: "Terraform", icon: "/stack-icon-light/skill-icons--terraform-light.svg" },
-    { name: "Docker", icon: "/stack-icon-light/skill-icons--docker.svg" },
-    { name: "GitHub Actions", icon: "/stack-icon-light/skill-icons--githubactions-light.svg" },
+    { name: "Ansible", icon: "skill-icons--ansible" },
+    { name: "Terraform", icon: "skill-icons--terraform" },
+    { name: "Docker", icon: "skill-icons--docker" },
+    { name: "GitHub Actions", icon: "skill-icons--githubactions" },
   ] },
   { title: "Tools", tools: [
-    { name: "Figma", icon: "/stack-icon-light/skill-icons--figma-light.svg" },
-    { name: "Claude", icon: "/stack-icon-light/claude-ai-icon.svg" },
-    { name: "ChatGPT (Codex)", icon: "/stack-icon-light/chatgpt-light.svg" },
+    { name: "Figma", icon: "skill-icons--figma" },
+    { name: "Claude", icon: "claude-ai-icon" },
+    { name: "ChatGPT (Codex)", icon: "chatgpt" },
   ] },
   { title: "Other languages", tools: [
-    { name: "Python", icon: "/stack-icon-light/skill-icons--python-light.svg" },
-    { name: "Java", icon: "/stack-icon-light/skill-icons--java-light.svg" },
-    { name: "C#", icon: "/stack-icon-light/skill-icons--cs.svg" },
+    { name: "Python", icon: "skill-icons--python" },
+    { name: "Java", icon: "skill-icons--java" },
+    { name: "C#", icon: "skill-icons--cs" },
   ] },
 ];
 
@@ -186,11 +187,14 @@ export default function Home() {
       <header ref={headerRef} className={styles.headerBar}>
         <div className={styles.shell + " " + styles.header}>
           <HeaderLink href="#welcome" label="Marcell JS" />
-          <nav aria-label="Portfolio sections">
-            {sections.map(({ id, title }) => (
-              <NavLink key={id} href={`#${id}`} label={title} />
-            ))}
-          </nav>
+          <div className={styles.headerControls}>
+            <nav aria-label="Portfolio sections">
+              {sections.map(({ id, title }) => (
+                <NavLink key={id} href={`#${id}`} label={title} />
+              ))}
+            </nav>
+            <ThemeToggle />
+          </div>
         </div>
       </header>
 

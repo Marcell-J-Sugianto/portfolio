@@ -1,0 +1,46 @@
+.button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+
+.circle {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  aspect-ratio: 1;
+  border: 1px solid var(--text);
+  border-radius: inherit;
+  background: transparent;
+  color: var(--text);
+}
+
+.icon {
+  width: 1.125rem;
+  aspect-ratio: 1;
+  background: currentColor;
+  mask: center / contain no-repeat;
+}
+
+.button:hover .circle {
+  background: var(--text);
+  color: var(--surface);
+}
+
+.button:focus-visible {
+  outline-color: var(--coast-ink);
+  box-shadow: 0 0 0 7px var(--coast-sand);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .circle {
+    transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+  }
+}

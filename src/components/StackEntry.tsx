@@ -2,6 +2,14 @@ import Image from "next/image";
 import { useState } from "react";
 
 import styles from "@/styles/StackEntry.module.css";
+import { useTheme } from "@/theme/ThemeContext";
+
+const sharedIconFilenames: Partial<Record<string, string>> = {
+  "skill-icons--ansible": "skill-icons--ansible.svg",
+  "skill-icons--docker": "skill-icons--docker.svg",
+  "skill-icons--cs": "skill-icons--cs.svg",
+  "claude-ai-icon": "claude-ai-icon.webp",
+};
 
 type StackEntryProps = {
   name: string;
@@ -9,7 +17,9 @@ type StackEntryProps = {
 };
 
 export default function StackEntry({ name, icon }: StackEntryProps) {
+  const { theme } = useTheme();
   const [pressCount, setPressCount] = useState(0);
+  const filename = sharedIconFilenames[icon] ?? `${icon}-${theme}.svg`;
 
   return (
     <li className={styles.entry}>
@@ -17,7 +27,7 @@ export default function StackEntry({ name, icon }: StackEntryProps) {
         <Image
           key={pressCount}
           className={`${styles.icon} ${pressCount > 0 ? styles.bounce : ""}`}
-          src={icon}
+          src={`/stack-icon-${theme}/${filename}`}
           alt=""
           width={40}
           height={40}
