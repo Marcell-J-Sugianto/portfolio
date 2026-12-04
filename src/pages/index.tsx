@@ -37,7 +37,7 @@ const stack = [
   { title: "Tools", tools: [
     { name: "Figma", icon: "/stack-icon-light/skill-icons--figma-light.svg" },
     { name: "Claude", icon: "/stack-icon-light/claude-ai-icon.svg" },
-    { name: "ChatGPT", icon: "/stack-icon-light/chatgpt-light.svg" },
+    { name: "ChatGPT (Codex)", icon: "/stack-icon-light/chatgpt-light.svg" },
   ] },
   { title: "Other languages", tools: [
     { name: "Python", icon: "/stack-icon-light/skill-icons--python-light.svg" },
@@ -46,12 +46,20 @@ const stack = [
   ] },
 ];
 
-const milestones = [
+const milestones: { date: string; title: string; organisation: string; description: string; image?: { src: string; alt: string }; paired?: boolean; url?: string }[] = [
+  {
+    date: "2026",
+    title: "UX Designer",
+    organisation: "RMIT × Telstra muru-D",
+    description: "Helped design an internal tool that takes an idea from evaluation to an early HTML prototype.",
+    url: "https://lnkd.in/p/gGB7yZXU",
+  },
   {
     date: "Since 2025",
     title: "RMIT Peer Mentor",
     organisation: "RMIT University",
     description: "Helping students with Web Programming A, Programming A and Database Concepts A.",
+    url: "https://lnkd.in/p/gJt5dn9M"
   },
   {
     date: "2025",
@@ -59,6 +67,7 @@ const milestones = [
     organisation: "WorldSkills Australia",
     description: "National Web Design & Development Competition, representing Team Victoria.",
     image: { src: "/experience/2025_national.jpeg", alt: "WorldSkills Australia national competition, 2025" },
+    url: "https://lnkd.in/p/gFEff_PS",
     paired: true,
   },
   {
@@ -67,6 +76,7 @@ const milestones = [
     organisation: "WorldSkills Australia",
     description: "Regional Web Design & Development Competition.",
     image: { src: "/experience/2024_regional.jpeg", alt: "WorldSkills Australia regional competition, 2024" },
+    url: "https://www.worldskills.org.au/programs/regional-competitions/",
     paired: true,
   },
 ];
@@ -218,17 +228,12 @@ export default function Home() {
         <section id="experience" className={styles.band} aria-labelledby="experience-title" data-nav-dark>
           <div className={styles.shell + " " + styles.section}>
             <h2 id="experience-title">Experience</h2>
-            <ExperienceEntry
-              date="2026"
-              title="UX Designer"
-              organisation="RMIT × Telstra muru-D"
-              description="Helped design an internal tool that takes an idea from evaluation to an early HTML prototype."
-            />
+            <ExperienceEntry {...milestones[0]} />
 
             <ul className={styles.timeline} aria-label="Earlier experience">
-              {milestones.map(({ date, title, organisation, description, image, paired }) => (
+              {milestones.slice(1).map(({ date, title, organisation, description, image, paired, url }) => (
                 <li key={title} className={paired ? styles.timelineHalf : undefined}>
-                  <ExperienceEntry date={date} title={title} organisation={organisation} description={description} image={image} />
+                  <ExperienceEntry date={date} title={title} organisation={organisation} description={description} image={image} url={url} />
                 </li>
               ))}
             </ul>
