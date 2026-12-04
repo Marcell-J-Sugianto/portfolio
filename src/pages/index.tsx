@@ -95,7 +95,6 @@ const projects = [
       width: 2559,
       height: 1599,
     },
-    tags: ["Next.js", "TypeScript", "Portfolio"],
     liveSiteUrl: "https://portfolio.marcell-js.com",
     githubRepoUrl: "https://github.com/Marcell-J-Sugianto/portfolio",
   },
