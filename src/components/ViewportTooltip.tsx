@@ -5,7 +5,7 @@ import styles from "@/styles/ViewportTooltip.module.css";
 const useBrowserLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
 type ViewportTooltipProps = {
-  anchorRef: RefObject<HTMLAnchorElement | null>;
+  anchorRef: RefObject<HTMLElement | null>;
   label: string;
   visible: boolean;
   onPointerEnter: () => void;
