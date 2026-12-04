@@ -124,7 +124,7 @@ export default function Home() {
       main.style.setProperty("--hero-header-height", `${header.getBoundingClientRect().height}px`);
     };
 
-    const links = header.querySelectorAll("a");
+    const controls = header.querySelectorAll<HTMLElement>("a, button");
     const darkBands = document.querySelectorAll("[data-nav-dark]");
     let frame = 0;
 
@@ -141,13 +141,13 @@ export default function Home() {
         const bounds = band.getBoundingClientRect();
         return darkBandMask(bounds.top - top, bounds.bottom - top);
       });
-      const offsets = Array.from(links, (link) => top - link.getBoundingClientRect().top);
+      const offsets = Array.from(controls, (control) => top - control.getBoundingClientRect().top);
 
-      // Each link samples the same blurred section boundaries, even when the nav wraps.
+      // Each control samples the same blurred section boundaries, even when the nav wraps.
       header.style.setProperty("--nav-band-mask", masks.join(", "));
       header.style.setProperty("--nav-mask-height", `${height}px`);
-      links.forEach((link, index) => {
-        link.style.setProperty("--nav-mask-offset", `${offsets[index]}px`);
+      controls.forEach((control, index) => {
+        control.style.setProperty("--nav-mask-offset", `${offsets[index]}px`);
       });
     }
 

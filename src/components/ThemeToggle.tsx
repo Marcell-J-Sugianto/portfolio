@@ -14,8 +14,15 @@ export default function ThemeToggle() {
       title={isDark ? "Switch to light mode" : "Switch to dark mode"}
       onClick={() => setTheme(isDark ? "light" : "dark")}
     >
-      <span className={styles.circle} aria-hidden="true">
-        <span className={styles.icon} style={{ maskImage: `url("/icons/${isDark ? "light-mode" : "dark-mode"}.svg")` }} />
+      <span className={styles.baseLayer} aria-hidden="true">
+        <span className={styles.circle}>
+          <span className={styles.icon} style={{ maskImage: `url("/icons/${isDark ? "light-mode" : "dark-mode"}.svg")` }} />
+        </span>
+      </span>
+      <span className={styles.lightLayer} aria-hidden="true">
+        <span className={styles.circle}>
+          <span className={styles.icon} style={{ maskImage: `url("/icons/${isDark ? "light-mode" : "dark-mode"}.svg")` }} />
+        </span>
       </span>
     </button>
   );
