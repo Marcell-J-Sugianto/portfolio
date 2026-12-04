@@ -1,0 +1,73 @@
+.link {
+  display: inline-flex;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding-inline: 0.25rem;
+  border-radius: 0.3rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.3;
+  text-decoration: none;
+}
+
+.circle {
+  display: grid;
+  flex: none;
+  width: 2rem;
+  aspect-ratio: 1;
+  place-items: center;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  color: var(--accent);
+}
+
+.label { position: relative; white-space: nowrap; }
+.boldReveal {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(-2px 100% -2px 0);
+  pointer-events: none;
+}
+.bold {
+  display: block;
+  width: max-content;
+  white-space: nowrap;
+  font-weight: 700;
+  transform: scaleX(var(--bold-scale, 1));
+  transform-origin: left;
+}
+.label::before, .label::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.2em;
+  background: currentColor;
+}
+.label::before { height: 1px; }
+.label::after { height: 2px; transform: scaleX(0); transform-origin: left; }
+
+.icon {
+  width: 1rem;
+  aspect-ratio: 1;
+  background: currentColor;
+  mask: center / contain no-repeat;
+  forced-color-adjust: none;
+}
+
+.link:is(:hover, :focus-visible) .circle {
+  background: var(--accent);
+  color: var(--surface);
+}
+
+.link:is(:hover, :focus-visible) .boldReveal { clip-path: inset(-2px 0% -2px 0); }
+.link:is(:hover, :focus-visible) .label::after { transform: scaleX(1); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .circle { transition: color 180ms ease, background-color 180ms ease; }
+  .link:is(:hover, :focus-visible) .boldReveal { transition: clip-path 180ms linear; }
+  .link:is(:hover, :focus-visible) .label::after { transition: transform 180ms linear; }
+}

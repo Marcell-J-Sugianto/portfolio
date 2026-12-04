@@ -1,84 +1,51 @@
-import {
-    useEffect,
-    useLayoutEffect,
-    useRef,
-    useState,
-    type CSSProperties,
-    type RefObject,
-} from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type RefObject } from "react";
 import { createPortal } from "react-dom";
-import { cn } from "@/lib/utils";
+import styles from "@/styles/ViewportTooltip.module.css";
 
-// Measure before paint in the browser, while keeping server rendering warning-free.
-const useIsomorphicLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
+const useBrowserLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
-interface ViewportTooltipProps {
-    anchorRef: RefObject<HTMLButtonElement | null>;
-    label: string;
-    visible: boolean;
-}
-
-const ViewportTooltip = ({ anchorRef, label, visible }: ViewportTooltipProps) => {
-    const tooltipRef = useRef<HTMLSpanElement>(null);
-    const [position, setPosition] = useState<CSSProperties>();
-
-    useIsomorphicLayoutEffect(() => {
-        if (!visible) {
-            setPosition(undefined);
-            return;
-        }
-
-        const updatePosition = () => {
-            const anchor = anchorRef.current;
-            const tooltip = tooltipRef.current;
-            if (!anchor || !tooltip) return;
-
-            const anchorRect = anchor.getBoundingClientRect();
-            const tooltipRect = tooltip.getBoundingClientRect();
-            const margin = 8;
-            const gap = 8;
-            const left = Math.min(
-                Math.max(margin, anchorRect.left + (anchorRect.width - tooltipRect.width) / 2),
-                window.innerWidth - tooltipRect.width - margin
-            );
-
-            // Prefer placing the tooltip above; move it below when the viewport edge is too close.
-            let top = anchorRect.top - tooltipRect.height - gap;
-            if (top < margin) top = anchorRect.bottom + gap;
-            top = Math.min(top, window.innerHeight - tooltipRect.height - margin);
-            top = Math.max(margin, top);
-
-            setPosition({ left: Math.max(margin, left), top });
-        };
-
-        updatePosition();
-        window.addEventListener("resize", updatePosition);
-        window.addEventListener("scroll", updatePosition, true);
-
-        return () => {
-            window.removeEventListener("resize", updatePosition);
-            window.removeEventListener("scroll", updatePosition, true);
-        };
-    }, [anchorRef, visible, label]);
-
-    if (!visible || typeof document === "undefined") return null;
-
-    return createPortal(
-        <span
-            ref={tooltipRef}
-            role="tooltip"
-            className={cn(
-                "icon-button-tooltip pointer-events-none fixed z-[1000] w-max max-w-[calc(100vw-16px)]",
-                "break-words whitespace-normal rounded-[6px] bg-(--text-1) px-[10px] py-[6px]",
-                "text-center text-[14px] leading-[17px] text-(--text-2)",
-                "shadow-[2px_2px_8px_2px_var(--shadow-dark)]"
-            )}
-            style={position}
-        >
-            {label}
-        </span>,
-        document.body
-    );
+type ViewportTooltipProps = {
+  anchorRef: RefObject<HTMLElement | null>;
+  label: string;
+  visible: boolean;
+  onPointerEnter: () => void;
+  onPointerLeave: () => void;
 };
 
-export default ViewportTooltip;
+export default function ViewportTooltip({ anchorRef, label, visible, onPointerEnter, onPointerLeave }: ViewportTooltipProps) {
+  const tooltipRef = useRef<HTMLSpanElement>(null);
+  const [position, setPosition] = useState<{ left: number; top: number }>();
+  const container = typeof document === "undefined" ? null : document.querySelector("[data-theme]");
+
+  useBrowserLayoutEffect(() => {
+    if (!visible) return;
+    function updatePosition() {
+      const anchor = anchorRef.current;
+      const tooltip = tooltipRef.current;
+      if (!anchor || !tooltip) return;
+      const target = anchor.getBoundingClientRect();
+      const tip = tooltip.getBoundingClientRect();
+      const margin = 8;
+      const gap = 8;
+      const left = Math.max(margin, Math.min(target.left + (target.width - tip.width) / 2, window.innerWidth - tip.width - margin));
+      const above = target.top - tip.height - gap;
+      const top = above >= margin ? above : Math.min(target.bottom + gap, window.innerHeight - tip.height - margin);
+      setPosition({ left, top: Math.max(margin, top) });
+    }
+    updatePosition();
+    window.addEventListener("resize", updatePosition);
+    window.addEventListener("scroll", updatePosition, true);
+    return () => {
+      window.removeEventListener("resize", updatePosition);
+      window.removeEventListener("scroll", updatePosition, true);
+    };
+  }, [anchorRef, label, visible]);
+
+  if (!visible || !container) return null;
+  return createPortal(
+    <span ref={tooltipRef} className={styles.tooltip} aria-hidden="true" style={position ?? { visibility: "hidden" }} onPointerEnter={onPointerEnter} onPointerLeave={onPointerLeave}>
+      {label}
+    </span>,
+    container,
+  );
+}

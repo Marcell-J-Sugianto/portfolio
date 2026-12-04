@@ -1,162 +1,122 @@
-@import "tailwindcss";
-
-/* Anchor navigation should glide between the portfolio sections. */
-html {
-  scroll-behavior: smooth;
-  background-color: var(--primary);
-}
-
 :root {
-  /* Shared color and typography tokens used across the portfolio. */
-  --primary: #273E35;
-  --secondary: #96DA92;
-  --button-pressed: #76C572;
-  --background-1: #EFF5F3;
-  --background-2: #CDD6D2;
-  --text-1: #0A100D;
-  --text-2: #EFF5F3;
-  --text-green: #96DA92;
-  --shadow-light: #EFF5F380;
-  --shadow-dark: #0A100D80;
-  --shadow-accent: #96DA9280;
-
-  /* FONT SIZES */
-  --text-xl: 48px;
-  --text-lg: 36px;
-  --text-md: 20px;
-  --text-sm: 16px;
-  --text-xs: 14px;
-
-  font-family: "Fira Sans", sans-serif;
-}
-
-/* Theme variables live on the app wrapper, so browser color settings do not override them. */
-.theme-shell {
-  min-height: 100vh;
-  color: var(--text-1);
-  background: var(--background-1);
-}
-
-.theme-shell.dark {
-  --primary: #273E35;
-  --secondary: #96DA92;
-  --button-pressed: #76C572;
-  --background-1: #090c0b;
-  --background-2: #141817;
-  --text-1: #EFF5F3;
-  --text-2: #0A100D;
-  --text-green: #96DA92;
-  --shadow-light: #aaacab1a;
-  --shadow-dark: #000000b3;
-  --shadow-accent: #96DA9240;
-}
-
-/* A few prominent headings retain the site's body font instead of the code heading face. */
-.font-fira-sans {
-  font-family: var(--font-fira-sans), sans-serif;
-  letter-spacing: normal;
-}
-
-.font-fira-code {
-  font-family: var(--font-fira-code), monospace;
-}
-
-h1 {
-  font-family: var(--font-fira-code), monospace;
-  letter-spacing: -2px;
-  font-size: 48px;
-  line-height: 58px;
-  font-weight: 600;
-  padding: 20px 0;
-}
-
-h2 {
-  font-family: var(--font-fira-code), monospace;
-  letter-spacing: -1px;
-  font-size: 36px;
-  line-height: 43px;
-  font-weight: 600;
-  padding: 0 0 20px 0;
-}
-
-p {
+  --coast-sky: #f99e96;
+  --coast-glow: #ffd0ae;
+  --coast-sun: #fff2bb;
+  --coast-land: #a95164;
+  --coast-sea: #534162;
+  --coast-ink: #382335;
+  --coast-sand: #fff3df;
+  --grain-dark: #532f51;
+  --grain-light: #fff0db;
+  --mask-solid: #000;
+  --mask-8: rgb(0 0 0 / 8%);
+  --mask-25: rgb(0 0 0 / 25%);
+  --mask-50: rgb(0 0 0 / 50%);
+  --mask-75: rgb(0 0 0 / 75%);
+  --mask-92: rgb(0 0 0 / 92%);
+  --shadow-soft: rgb(0 0 0 / 22%);
+  --shadow-header: rgb(0 0 0 / 16%);
+  --glass-edge: rgb(255 255 255 / 25%);
+  --font-heading: 'Book Antiqua', Georgia, serif;
+  font-family: 'Segoe UI', Arial, sans-serif;
   font-size: 16px;
-  line-height: 19px;
-  font-weight: 400;
-  padding: 0;
+  background: var(--coast-sand);
 }
 
-/* Fade tooltips in without tying their placement to the button's container. */
-@keyframes tooltip-appear {
-  from {
-    opacity: 0;
-    transform: translateY(4px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+  --page: var(--coast-sand);
+  --surface: #fffaf1;
+  --text: var(--coast-ink);
+  --outline: #cd9b95;
+  --placeholder: #534162;
+  --accent: #7c354d;
+  --quote: #5e3752;
+  --hero: linear-gradient(180deg, var(--coast-sky), #ffc1a0 58%, var(--coast-glow));
+  --dusk: #473450;
+  --ocean: #3a365f;
+  --band-text: var(--coast-sand);
+  --band-accent: var(--coast-glow);
+  --band-outline: #a17c9c;
+  --scene-light: var(--coast-sun);
+  --reflection-light: var(--coast-glow);
+  --scene-sky: linear-gradient(180deg, var(--coast-sky) 0%, #ffc1a0 34%, #ffd19b 58%, #c97887 60%);
+  --cloud-light: #ffddbdad;
+  --cloud-mid: #f5b5a2;
+  --cloud-dark: #f7a49b;
+  --distant-shore: #713e58;
+  --sea-horizon: #795372;
+  --sea-depth: #463651;
+  --sea-line: #d99bb729;
+  --boat-hull: var(--coast-ink);
+  --boat-sail: #ffe2b5;
+  --shore-foam: #ffe8c8;
+  --shore-edge: #efb7b488;
+  --shore-haze: #f4c7c43d;
 }
 
-.icon-button-tooltip {
-  animation: tooltip-appear 160ms ease-out both;
+[data-theme="dark"] {
+  color-scheme: dark;
+  --coast-land: #875e78;
+  --coast-sea: #56435f;
+  --page: #302538;
+  --surface: #413145;
+  --text: #fff1eb;
+  --outline: #a17b91;
+  --placeholder: var(--coast-sea);
+  --accent: #f6c5b4;
+  --quote: #f1d6d9;
+  --hero: linear-gradient(180deg, #49374e 0%, #765064 42%, #a36d79 62%);
+  --dark-band: #543a4a;
+  --dusk: var(--dark-band);
+  --ocean: var(--dark-band);
+  --scene-light: #fff3e6;
+  --reflection-light: #f2cfc9;
+  --scene-sky: var(--hero);
+  --cloud-light: #edb8b4a6;
+  --cloud-mid: #b68191;
+  --cloud-dark: #986e87;
+  --distant-shore: #5b405b;
+  --sea-horizon: #76546c;
+  --sea-depth: #44364f;
+  --sea-line: #e3aec035;
+  --boat-hull: var(--ocean);
+  --boat-sail: #f8dfd5;
+  --band-text: var(--text);
+  --band-accent: var(--accent);
+  --band-outline: var(--outline);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .icon-button-tooltip {
-    animation: none;
-  }
+* { box-sizing: border-box; }
+body { margin: 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
 }
 
-/* Greeting animation. */
-@keyframes bobbing {
-  0%, 100% {
-    transform: translateY(0);
-    animation-timing-function: cubic-bezier(0.25, 0.46, 0.45, 0.94); /* Decelerate as it rises */
-  }
-  50% {
-    transform: translateY(-15px); /* Peak height of the jump */
-    animation-timing-function: cubic-bezier(0.55, 0.085, 0.68, 0.53); /* Accelerate as it falls */
-  }
+[data-theme] {
+  min-height: 100vh;
+  background: var(--page);
+  color: var(--text);
+  line-height: 1.55;
 }
 
-.bob-element {
-  display: inline-block; /* Required if applying to inline text or icons */
-  animation: bobbing 0.6s ease-in-out infinite;
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
 }
 
-/* The duplicated logo track moves by half its width for a seamless loop. */
-@keyframes logo-slider {
-  from {
-    transform: translateX(0);
-  }
+a:hover { text-decoration-thickness: 2px; }
 
-  to {
-    transform: translateX(-50%);
-  }
+::selection { color: var(--coast-ink); background: var(--coast-glow); }
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
 }
 
-.animate-logo-slider {
-  animation: logo-slider 30s linear infinite;
-  will-change: transform;
-}
+h1, h2, h3, p, figure, blockquote { margin: 0; }
 
-/* Keep the conveyor still only for the duration of a pointer press. */
-.logo-slider-container.logo-slider-pressed .animate-logo-slider {
-  animation-play-state: paused;
-}
-
-/* Pause only on devices with a real hover pointer; touch can leave :hover stuck after a tap. */
-@media (hover: hover) and (pointer: fine) {
-  .logo-slider-container:hover .animate-logo-slider {
-    animation-play-state: paused;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .animate-logo-slider {
-    animation-play-state: paused;
-  }
-}
-
+h1, h2, h3 { font-family: var(--font-heading); }
