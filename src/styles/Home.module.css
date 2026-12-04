@@ -443,6 +443,11 @@
 }
 
 footer.band { background: var(--ocean); }
+.copyright {
+  flex-basis: 100%;
+  margin-top: 0.75rem;
+  font-size: 0.8125rem;
+}
 .footer .headerLink { text-decoration: none; }
 .footer .headerLink > .navLabel { display: block; position: relative; }
 .footer .navLabel::before, .footer .navLabel::after {

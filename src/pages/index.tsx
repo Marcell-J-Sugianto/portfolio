@@ -272,6 +272,7 @@ export default function Home() {
             </nav>
           </div>
           <NavLink href="#welcome" label="Back to top" />
+          <p className={styles.copyright}>© 2026 Marcell JS</p>
         </div>
       </footer>
     </>
