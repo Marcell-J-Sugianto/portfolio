@@ -3,6 +3,7 @@ import { useEffect, useRef } from "react";
 
 import CoastalScenery from "@/components/CoastalScenery";
 import ExperienceEntry from "@/components/ExperienceEntry";
+import IconButton from "@/components/IconButton";
 import NavLink from "@/components/NavLink";
 import ProjectEntry from "@/components/ProjectEntry";
 import StackSection from "@/components/StackSection";
@@ -228,10 +229,17 @@ export default function Home() {
           </div>
 
           <div className={styles.shell + " " + styles.shoreNotes}>
-            <p>
-              <b>Hi, My name is Marcell!</b> <br />
-              I studied IT at RMIT and plan to pursue a Master’s in AI. I’m confident in frontend and comfortable with backend, yet still eager to learn more.
-            </p>
+            <div className={styles.welcomeCopy}>
+              <p>
+                <b>Hi, My name is Marcell!</b> <br />
+                I studied IT at RMIT and plan to pursue a Master’s in AI. I’m confident in frontend and comfortable with backend, yet still eager to learn more.
+              </p>
+              <nav className={styles.welcomeContacts} aria-label="Welcome contact links">
+                <IconButton href="mailto:marcelloesugianto@gmail.com" maskSrc="/icons/email.svg" label="Email" />
+                <IconButton href="https://www.linkedin.com/in/marcell-sugianto-135a9a338/" maskSrc="/icons/linkedin.svg" label="LinkedIn" />
+                <IconButton href="https://github.com/Marcell-J-Sugianto" maskSrc="/icons/github.svg" label="GitHub" />
+              </nav>
+            </div>
             <figure>
               <blockquote>“Whatever you do, work at it with all your heart, as working for the Lord, not for human masters.”</blockquote>
               <figcaption>Colossians 3:23 (NIV)</figcaption>

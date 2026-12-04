@@ -381,13 +381,13 @@
   gap: 1.75rem clamp(2rem, 7vw, 6rem);
 }
 
-.shoreNotes > p {
+.welcomeCopy > p {
   max-width: 47ch;
   font-size: clamp(1rem, 1.25vw, 1.125rem);
   line-height: 1.65;
 }
 
-.shoreNotes > p b {
+.welcomeCopy > p b {
   display: inline-block;
   margin-bottom: 0.55rem;
   color: var(--accent);
@@ -397,6 +397,7 @@
 
 .shoreNotes figure {
   position: relative;
+  align-self: stretch;
   padding: 0.15rem 0 0.15rem 1.1rem;
   color: var(--quote);
 }
@@ -404,19 +405,28 @@
 .shoreNotes figure::before {
   content: "";
   position: absolute;
-  inset: -0.5rem auto -0.5rem 0;
+  inset: -0.25rem auto 0 0;
   border-left: 2px solid var(--outline);
 }
 
 .shoreNotes blockquote { font: italic clamp(1.1rem, 1.5vw, 1.25rem)/1.5 var(--font-heading); }
 .shoreNotes figcaption { margin-top: 0.7rem; font-size: 0.8125rem; font-weight: 600; }
 
+.welcomeContacts {
+  display: flex;
+  gap: 0;
+  margin-top: 0.35rem;
+  margin-left: -0.25rem;
+}
+
 @media (max-width: 47.999rem) {
-  .shoreNotes > p {
+  .welcomeCopy > p {
     margin-inline: auto;
     text-align: center;
     text-wrap: pretty;
   }
+
+  .welcomeContacts { justify-content: center; margin-left: 0; }
 
   .shoreNotes figure {
     max-width: 32ch;
