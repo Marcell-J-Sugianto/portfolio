@@ -423,6 +423,25 @@
 }
 
 footer.band { background: var(--ocean); }
+.footer .headerLink { text-decoration: none; }
+.footer .headerLink > .navLabel { display: block; position: relative; }
+.footer .navLabel::before, .footer .navLabel::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.2em;
+  background: currentColor;
+  pointer-events: none;
+}
+.footer .navLabel::before { height: 1px; }
+.footer .navLabel::after { height: 2px; transform: scaleX(0); transform-origin: left; }
+.footer .headerLink:is(:hover, :focus-visible) .navBoldReveal { clip-path: inset(-2px 0% -2px 0); }
+.footer .headerLink:is(:hover, :focus-visible) .navLabel::after { transform: scaleX(1); }
+@media (prefers-reduced-motion: no-preference) {
+  .footer .headerLink:is(:hover, :focus-visible) .navBoldReveal { transition: clip-path 180ms linear; }
+  .footer .headerLink:is(:hover, :focus-visible) .navLabel::after { transition: transform 180ms linear; }
+}
 .footer h2 {
   margin-bottom: 15px;
   font: 700 clamp(35px, 5vw, 41px)/0.95 var(--font-heading);

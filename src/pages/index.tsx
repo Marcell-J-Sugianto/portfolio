@@ -260,12 +260,12 @@ export default function Home() {
           <div>
             <h2>Drop me a line.</h2>
             <nav aria-label="Contact">
-              <a href="mailto:marcelloesugianto@gmail.com">Email</a>
-              <a href="https://github.com/Marcell-J-Sugianto">GitHub</a>
-              <a href="https://www.linkedin.com/in/marcell-sugianto-135a9a338/">LinkedIn</a>
+              <NavLink href="mailto:marcelloesugianto@gmail.com" label="Email" />
+              <NavLink href="https://github.com/Marcell-J-Sugianto" label="GitHub" />
+              <NavLink href="https://www.linkedin.com/in/marcell-sugianto-135a9a338/" label="LinkedIn" />
             </nav>
           </div>
-          <a href="#welcome">Back to top</a>
+          <NavLink href="#welcome" label="Back to top" />
         </div>
       </footer>
     </>
