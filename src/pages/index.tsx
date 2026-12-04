@@ -58,7 +58,7 @@ const milestones = [
     title: "2nd place nationally",
     organisation: "WorldSkills Australia",
     description: "National Web Design & Development Competition, representing Team Victoria.",
-    image: { src: "/vercel.svg", alt: "" },
+    image: { src: "/experience/2025_national.jpeg", alt: "WorldSkills Australia national competition, 2025" },
     paired: true,
   },
   {
@@ -66,7 +66,7 @@ const milestones = [
     title: "3rd place regionally",
     organisation: "WorldSkills Australia",
     description: "Regional Web Design & Development Competition.",
-    image: { src: "/vercel.svg", alt: "" },
+    image: { src: "/experience/2024_regional.jpeg", alt: "WorldSkills Australia regional competition, 2024" },
     paired: true,
   },
 ];
@@ -223,7 +223,6 @@ export default function Home() {
               title="UX Designer"
               organisation="RMIT × Telstra muru-D"
               description="Helped design an internal tool that takes an idea from evaluation to an early HTML prototype."
-              tags={["s"]}
             />
 
             <ul className={styles.timeline} aria-label="Earlier experience">

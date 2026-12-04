@@ -25,7 +25,7 @@ export default function ExperienceEntry({
       <p className={styles.description}>{description}</p>
       {image && (
         <div className={styles.media}>
-          <Image src={image.src} alt={image.alt} width={80} height={69} />
+          <Image src={image.src} alt={image.alt} fill sizes="(max-width: 768px) 100vw, 50vw" />
         </div>
       )}
       {!image && <div className={styles.separator} aria-hidden="true" />}

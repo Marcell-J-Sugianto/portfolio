@@ -28,13 +28,17 @@
 }
 
 .media {
+  position: relative;
   display: grid;
   place-items: center;
   aspect-ratio: 16 / 9;
   margin-top: auto;
   border: 1px solid var(--outline);
   background: var(--placeholder);
+  overflow: hidden;
 }
+
+.media img { object-fit: cover; }
 
 .separator {
   margin-top: 1rem;
