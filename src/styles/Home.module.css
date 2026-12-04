@@ -219,8 +219,12 @@
   ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .headerBar[data-scrolled] {
     background: transparent;
-    -webkit-backdrop-filter: blur(var(--nav-blur));
-    backdrop-filter: blur(var(--nav-blur));
+    -webkit-backdrop-filter: blur(var(--nav-blur)) brightness(var(--nav-brightness, 1));
+    backdrop-filter: blur(var(--nav-blur)) brightness(var(--nav-brightness, 1));
+  }
+
+  :global([data-theme="dark"]) .headerBar[data-scrolled] {
+    --nav-brightness: 0.42;
   }
 
   :global([data-theme="light"]) .headerBar[data-scrolled] .headerLink {
@@ -293,6 +297,22 @@
 .header {
   min-height: 65px;
   align-items: center;
+}
+
+.headerControls {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.25rem, 1.5vw, 1rem);
+  min-width: 0;
+}
+
+@media (max-width: 34rem) {
+  .headerControls { width: 100%; justify-content: space-between; }
+  .headerControls nav { column-gap: clamp(0.5rem, 2vw, 0.75rem); }
+}
+
+@media (max-width: 23rem) {
+  .header .headerControls nav { font-size: 0.8125rem; column-gap: 0.375rem; }
 }
 
 .headerBar ~ main > section { scroll-margin-top: 9rem; }
@@ -416,10 +436,10 @@
 }
 
 .band {
-  --accent: var(--coast-glow);
-  --outline: #a17c9c;
+  --accent: var(--band-accent);
+  --outline: var(--band-outline);
   background: var(--dusk);
-  color: var(--coast-sand);
+  color: var(--band-text);
 }
 
 footer.band { background: var(--ocean); }
@@ -448,4 +468,4 @@ footer.band { background: var(--ocean); }
   letter-spacing: -0.055em;
 }
 
-.skip { background: var(--ocean); color: var(--coast-sand); }
+.skip { background: var(--ocean); color: var(--band-text); }

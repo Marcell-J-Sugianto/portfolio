@@ -1,0 +1,84 @@
+.button {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+
+.baseLayer,
+.lightLayer {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+.lightLayer { display: none; }
+
+.circle {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  aspect-ratio: 1;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--switch-foreground, var(--text));
+}
+
+.icon {
+  width: 1.125rem;
+  aspect-ratio: 1;
+  background: currentColor;
+  mask: center / contain no-repeat;
+}
+
+.button:hover .circle {
+  background: var(--switch-foreground, var(--text));
+  color: var(--switch-hover-foreground, var(--surface));
+}
+
+@supports (mask-image: linear-gradient(black, transparent)) and (mask-composite: exclude) and
+  ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :global([data-theme="light"]) :global(header[data-scrolled]) .baseLayer {
+    mask-image: linear-gradient(black, black), var(--nav-band-mask, linear-gradient(transparent, transparent));
+    mask-size: 100% var(--nav-mask-height, 0px);
+    mask-position: 0 var(--nav-mask-offset, 0px);
+    mask-repeat: no-repeat;
+    mask-composite: exclude;
+  }
+
+  :global([data-theme="light"]) :global(header[data-scrolled]) .lightLayer {
+    --switch-foreground: var(--coast-sand);
+    --switch-hover-foreground: var(--coast-ink);
+    display: grid;
+    mask-image: var(--nav-band-mask, linear-gradient(transparent, transparent));
+    mask-size: 100% var(--nav-mask-height, 0px);
+    mask-position: 0 var(--nav-mask-offset, 0px);
+    mask-repeat: no-repeat;
+  }
+}
+
+@media (forced-colors: active) {
+  :global([data-theme="light"]) :global(header[data-scrolled]) .baseLayer { mask-image: none; }
+  :global([data-theme="light"]) :global(header[data-scrolled]) .lightLayer { display: none; }
+}
+
+.button:focus-visible {
+  outline-color: var(--coast-ink);
+  box-shadow: 0 0 0 7px var(--coast-sand);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .circle {
+    transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+  }
+}

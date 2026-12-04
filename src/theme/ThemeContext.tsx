@@ -1,4 +1,4 @@
-import { createContext, useContext, useState, type ReactNode } from "react";
+import { createContext, useContext, useSyncExternalStore, type ReactNode } from "react";
 
 type Theme = "light" | "dark";
 
@@ -8,11 +8,41 @@ type ThemeContextValue = {
 };
 
 const ThemeContext = createContext<ThemeContextValue | null>(null);
+const themeKey = "portfolio-theme";
+let sessionTheme: Theme | undefined;
+
+function getTheme(): Theme {
+  if (sessionTheme) return sessionTheme;
+  try {
+    return window.localStorage.getItem(themeKey) === "dark" ? "dark" : "light";
+  } catch {
+    return "light";
+  }
+}
+
+function subscribeToTheme(onChange: () => void) {
+  window.addEventListener(themeKey, onChange);
+  window.addEventListener("storage", onChange);
+
+  return () => {
+    window.removeEventListener(themeKey, onChange);
+    window.removeEventListener("storage", onChange);
+  };
+}
+
+function setTheme(theme: Theme) {
+  try {
+    window.localStorage.setItem(themeKey, theme);
+    sessionTheme = undefined;
+  } catch {
+    // The switch still works for this visit when storage is unavailable.
+    sessionTheme = theme;
+  }
+  window.dispatchEvent(new Event(themeKey));
+}
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
-  // Start with the same theme on the server and on the first client render.
-  // A future theme control can call setTheme through useTheme.
-  const [theme, setTheme] = useState<Theme>("light");
+  const theme = useSyncExternalStore(subscribeToTheme, getTheme, () => "light" as const);
 
   return (
     <ThemeContext.Provider value={{ theme, setTheme }}>

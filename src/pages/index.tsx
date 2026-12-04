@@ -6,7 +6,9 @@ import ExperienceEntry from "@/components/ExperienceEntry";
 import NavLink from "@/components/NavLink";
 import ProjectEntry from "@/components/ProjectEntry";
 import StackSection from "@/components/StackSection";
+import ThemeToggle from "@/components/ThemeToggle";
 import styles from "@/styles/Home.module.css";
+import { useTheme } from "@/theme/ThemeContext";
 
 const sections = [
   { id: "welcome", title: "Welcome" },
@@ -17,32 +19,32 @@ const sections = [
 
 const stack = [
   { title: "Frameworks & libraries", tools: [
-    { name: "React", icon: "/stack-icon-light/skill-icons--react-light.svg" },
-    { name: "Next.js", icon: "/stack-icon-light/skill-icons--nextjs-light.svg" },
-    { name: "Express.js", icon: "/stack-icon-light/skill-icons--expressjs-light.svg" },
-    { name: "Tailwind CSS", icon: "/stack-icon-light/skill-icons--tailwindcss-light.svg" },
+    { name: "React", icon: "skill-icons--react" },
+    { name: "Next.js", icon: "skill-icons--nextjs" },
+    { name: "Express.js", icon: "skill-icons--expressjs" },
+    { name: "Tailwind CSS", icon: "skill-icons--tailwindcss" },
   ] },
   { title: "Cloud & databases", tools: [
-    { name: "AWS", icon: "/stack-icon-light/skill-icons--aws-light.svg" },
-    { name: "DynamoDB", icon: "/stack-icon-light/skill-icons--dynamodb-light.svg" },
-    { name: "MySQL", icon: "/stack-icon-light/skill-icons--mysql-light.svg" },
-    { name: "MSSQL", icon: "/stack-icon-light/mssql-light.svg" },
+    { name: "AWS", icon: "skill-icons--aws" },
+    { name: "DynamoDB", icon: "skill-icons--dynamodb" },
+    { name: "MySQL", icon: "skill-icons--mysql" },
+    { name: "MSSQL", icon: "mssql" },
   ] },
   { title: "DevOps", tools: [
-    { name: "Ansible", icon: "/stack-icon-light/skill-icons--ansible.svg" },
-    { name: "Terraform", icon: "/stack-icon-light/skill-icons--terraform-light.svg" },
-    { name: "Docker", icon: "/stack-icon-light/skill-icons--docker.svg" },
-    { name: "GitHub Actions", icon: "/stack-icon-light/skill-icons--githubactions-light.svg" },
+    { name: "Ansible", icon: "skill-icons--ansible" },
+    { name: "Terraform", icon: "skill-icons--terraform" },
+    { name: "Docker", icon: "skill-icons--docker" },
+    { name: "GitHub Actions", icon: "skill-icons--githubactions" },
   ] },
   { title: "Tools", tools: [
-    { name: "Figma", icon: "/stack-icon-light/skill-icons--figma-light.svg" },
-    { name: "Claude", icon: "/stack-icon-light/claude-ai-icon.svg" },
-    { name: "ChatGPT (Codex)", icon: "/stack-icon-light/chatgpt-light.svg" },
+    { name: "Figma", icon: "skill-icons--figma" },
+    { name: "Claude", icon: "claude-ai-icon" },
+    { name: "ChatGPT (Codex)", icon: "chatgpt" },
   ] },
   { title: "Other languages", tools: [
-    { name: "Python", icon: "/stack-icon-light/skill-icons--python-light.svg" },
-    { name: "Java", icon: "/stack-icon-light/skill-icons--java-light.svg" },
-    { name: "C#", icon: "/stack-icon-light/skill-icons--cs.svg" },
+    { name: "Python", icon: "skill-icons--python" },
+    { name: "Java", icon: "skill-icons--java" },
+    { name: "C#", icon: "skill-icons--cs" },
   ] },
 ];
 
@@ -110,6 +112,7 @@ function darkBandMask(top: number, bottom: number) {
 }
 
 export default function Home() {
+  const { theme } = useTheme();
   const headerRef = useRef<HTMLElement>(null);
   const mainRef = useRef<HTMLElement>(null);
 
@@ -123,7 +126,7 @@ export default function Home() {
       main.style.setProperty("--hero-header-height", `${header.getBoundingClientRect().height}px`);
     };
 
-    const links = header.querySelectorAll("a");
+    const controls = header.querySelectorAll<HTMLElement>("a, button");
     const darkBands = document.querySelectorAll("[data-nav-dark]");
     let frame = 0;
 
@@ -140,13 +143,13 @@ export default function Home() {
         const bounds = band.getBoundingClientRect();
         return darkBandMask(bounds.top - top, bounds.bottom - top);
       });
-      const offsets = Array.from(links, (link) => top - link.getBoundingClientRect().top);
+      const offsets = Array.from(controls, (control) => top - control.getBoundingClientRect().top);
 
-      // Each link samples the same blurred section boundaries, even when the nav wraps.
+      // Each control samples the same blurred section boundaries, even when the nav wraps.
       header.style.setProperty("--nav-band-mask", masks.join(", "));
       header.style.setProperty("--nav-mask-height", `${height}px`);
-      links.forEach((link, index) => {
-        link.style.setProperty("--nav-mask-offset", `${offsets[index]}px`);
+      controls.forEach((control, index) => {
+        control.style.setProperty("--nav-mask-offset", `${offsets[index]}px`);
       });
     }
 
@@ -186,11 +189,14 @@ export default function Home() {
       <header ref={headerRef} className={styles.headerBar}>
         <div className={styles.shell + " " + styles.header}>
           <HeaderLink href="#welcome" label="Marcell JS" />
-          <nav aria-label="Portfolio sections">
-            {sections.map(({ id, title }) => (
-              <NavLink key={id} href={`#${id}`} label={title} />
-            ))}
-          </nav>
+          <div className={styles.headerControls}>
+            <nav aria-label="Portfolio sections">
+              {sections.map(({ id, title }) => (
+                <NavLink key={id} href={`#${id}`} label={title} />
+              ))}
+            </nav>
+            <ThemeToggle />
+          </div>
         </div>
       </header>
 
@@ -246,7 +252,7 @@ export default function Home() {
             <ProjectEntry
               title="Portfolio Website"
               description="My personal site for sharing what I’ve built, the tools I use and the work I’ve been part of."
-              image={{ src: "/projects-light/portfolio.png", alt: "A screenshot of Marcell JS' portfolio site, showing the Hero Section which has an animated beach scene and a text that says \"Marcell JS. Web developer in Melbourne\"", width: 2599, height: 1599 }}
+              image={{ src: `/projects-${theme}/portfolio.png`, alt: "A screenshot of Marcell JS' portfolio site, showing the Hero Section which has an animated beach scene and a text that says \"Marcell JS. Web developer in Melbourne\"", width: 2559, height: 1599 }}
               tags={["Next.js", "TypeScript", "Portfolio"]}
               liveSiteUrl="https://example.com/"
               githubRepoUrl="https://github.com/example/portfolio"
