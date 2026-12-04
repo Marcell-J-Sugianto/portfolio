@@ -8,6 +8,7 @@ import ProjectEntry from "@/components/ProjectEntry";
 import StackSection from "@/components/StackSection";
 import ThemeToggle from "@/components/ThemeToggle";
 import styles from "@/styles/Home.module.css";
+import { useTheme } from "@/theme/ThemeContext";
 
 const sections = [
   { id: "welcome", title: "Welcome" },
@@ -111,6 +112,7 @@ function darkBandMask(top: number, bottom: number) {
 }
 
 export default function Home() {
+  const { theme } = useTheme();
   const headerRef = useRef<HTMLElement>(null);
   const mainRef = useRef<HTMLElement>(null);
 
@@ -250,7 +252,7 @@ export default function Home() {
             <ProjectEntry
               title="Portfolio Website"
               description="My personal site for sharing what I’ve built, the tools I use and the work I’ve been part of."
-              image={{ src: "/projects-light/portfolio.png", alt: "A screenshot of Marcell JS' portfolio site, showing the Hero Section which has an animated beach scene and a text that says \"Marcell JS. Web developer in Melbourne\"", width: 2599, height: 1599 }}
+              image={{ src: `/projects-${theme}/portfolio.png`, alt: "A screenshot of Marcell JS' portfolio site, showing the Hero Section which has an animated beach scene and a text that says \"Marcell JS. Web developer in Melbourne\"", width: 2559, height: 1599 }}
               tags={["Next.js", "TypeScript", "Portfolio"]}
               liveSiteUrl="https://example.com/"
               githubRepoUrl="https://github.com/example/portfolio"
