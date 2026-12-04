@@ -134,8 +134,8 @@
 
 .headerBar[data-scrolled] {
   background: var(--surface);
-  box-shadow: 0 8px 24px rgb(0 0 0 / 16%),
-    inset 0 -1px rgb(255 255 255 / 25%);
+  box-shadow: 0 8px 24px var(--shadow-header),
+    inset 0 -1px var(--glass-edge);
 }
 
 .sandText {
@@ -248,7 +248,7 @@
   :global([data-theme="light"]) .headerBar[data-scrolled] nav .headerLink > span:first-child {
     padding-bottom: 0.4em;
     margin-bottom: -0.4em;
-    mask-image: linear-gradient(black, black), var(--nav-band-mask, linear-gradient(transparent, transparent));
+    mask-image: linear-gradient(var(--mask-solid), var(--mask-solid)), var(--nav-band-mask, linear-gradient(transparent, transparent));
     mask-size: 100% var(--nav-mask-height, 0px);
     mask-position: 0 var(--nav-mask-offset, 0px);
     mask-repeat: no-repeat;

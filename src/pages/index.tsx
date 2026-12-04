@@ -96,17 +96,17 @@ function darkBandMask(top: number, bottom: number) {
   return `linear-gradient(
     to bottom,
     transparent calc(${top}px - var(--nav-fade-edge)),
-    rgb(0 0 0 / 8%) calc(${top}px - var(--nav-fade-outer)),
-    rgb(0 0 0 / 25%) calc(${top}px - var(--nav-fade-inner)),
-    rgb(0 0 0 / 50%) ${top}px,
-    rgb(0 0 0 / 75%) calc(${top}px + var(--nav-fade-inner)),
-    rgb(0 0 0 / 92%) calc(${top}px + var(--nav-fade-outer)),
-    black calc(${top}px + var(--nav-fade-edge)) calc(${bottom}px - var(--nav-fade-edge)),
-    rgb(0 0 0 / 92%) calc(${bottom}px - var(--nav-fade-outer)),
-    rgb(0 0 0 / 75%) calc(${bottom}px - var(--nav-fade-inner)),
-    rgb(0 0 0 / 50%) ${bottom}px,
-    rgb(0 0 0 / 25%) calc(${bottom}px + var(--nav-fade-inner)),
-    rgb(0 0 0 / 8%) calc(${bottom}px + var(--nav-fade-outer)),
+    var(--mask-8) calc(${top}px - var(--nav-fade-outer)),
+    var(--mask-25) calc(${top}px - var(--nav-fade-inner)),
+    var(--mask-50) ${top}px,
+    var(--mask-75) calc(${top}px + var(--nav-fade-inner)),
+    var(--mask-92) calc(${top}px + var(--nav-fade-outer)),
+    var(--mask-solid) calc(${top}px + var(--nav-fade-edge)) calc(${bottom}px - var(--nav-fade-edge)),
+    var(--mask-92) calc(${bottom}px - var(--nav-fade-outer)),
+    var(--mask-75) calc(${bottom}px - var(--nav-fade-inner)),
+    var(--mask-50) ${bottom}px,
+    var(--mask-25) calc(${bottom}px + var(--nav-fade-inner)),
+    var(--mask-8) calc(${bottom}px + var(--nav-fade-outer)),
     transparent calc(${bottom}px + var(--nav-fade-edge))
   )`;
 }
