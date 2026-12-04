@@ -83,6 +83,23 @@ const milestones: { date: string; title: string; organisation: string; descripti
   },
 ];
 
+const projects = [
+  {
+    title: "Portfolio Website",
+    description: "My personal site for sharing what I’ve built, the tools I use and the work I’ve been part of.",
+    image: {
+      src: "/projects-light/portfolio.png",
+      darkSrc: "/projects-dark/portfolio.png",
+      alt: "A screenshot of Marcell JS' portfolio site, showing the Hero Section which has an animated beach scene and a text that says \"Marcell JS. Web developer in Melbourne\"",
+      width: 2559,
+      height: 1599,
+    },
+    tags: ["Next.js", "TypeScript", "Portfolio"],
+    liveSiteUrl: "https://example.com/",
+    githubRepoUrl: "https://github.com/example/portfolio",
+  },
+];
+
 function HeaderLink({ href, label }: { href: string; label: string }) {
   return (
     <a className={styles.headerLink} href={href}>
@@ -249,14 +266,13 @@ export default function Home() {
         <section id="projects" className={styles.shell + " " + styles.section} aria-labelledby="projects-title">
           <div className={styles.project}>
             <h2 id="projects-title">Projects</h2>
-            <ProjectEntry
-              title="Portfolio Website"
-              description="My personal site for sharing what I’ve built, the tools I use and the work I’ve been part of."
-              image={{ src: `/projects-${theme}/portfolio.png`, alt: "A screenshot of Marcell JS' portfolio site, showing the Hero Section which has an animated beach scene and a text that says \"Marcell JS. Web developer in Melbourne\"", width: 2559, height: 1599 }}
-              tags={["Next.js", "TypeScript", "Portfolio"]}
-              liveSiteUrl="https://example.com/"
-              githubRepoUrl="https://github.com/example/portfolio"
-            />
+            {projects.map(({ image, ...project }) => (
+              <ProjectEntry
+                key={project.title}
+                {...project}
+                image={{ ...image, src: theme === "dark" ? image.darkSrc : image.src }}
+              />
+            ))}
           </div>
         </section>
       </main>
