@@ -134,8 +134,8 @@
 
 .headerBar[data-scrolled] {
   background: var(--surface);
-  box-shadow: 0 8px 24px rgb(0 0 0 / 16%),
-    inset 0 -1px rgb(255 255 255 / 25%);
+  box-shadow: 0 8px 24px var(--shadow-header),
+    inset 0 -1px var(--glass-edge);
 }
 
 .sandText {
@@ -248,7 +248,7 @@
   :global([data-theme="light"]) .headerBar[data-scrolled] nav .headerLink > span:first-child {
     padding-bottom: 0.4em;
     margin-bottom: -0.4em;
-    mask-image: linear-gradient(black, black), var(--nav-band-mask, linear-gradient(transparent, transparent));
+    mask-image: linear-gradient(var(--mask-solid), var(--mask-solid)), var(--nav-band-mask, linear-gradient(transparent, transparent));
     mask-size: 100% var(--nav-mask-height, 0px);
     mask-position: 0 var(--nav-mask-offset, 0px);
     mask-repeat: no-repeat;
@@ -381,13 +381,13 @@
   gap: 1.75rem clamp(2rem, 7vw, 6rem);
 }
 
-.shoreNotes > p {
+.welcomeCopy > p {
   max-width: 47ch;
   font-size: clamp(1rem, 1.25vw, 1.125rem);
   line-height: 1.65;
 }
 
-.shoreNotes > p b {
+.welcomeCopy > p b {
   display: inline-block;
   margin-bottom: 0.55rem;
   color: var(--accent);
@@ -397,6 +397,7 @@
 
 .shoreNotes figure {
   position: relative;
+  align-self: stretch;
   padding: 0.15rem 0 0.15rem 1.1rem;
   color: var(--quote);
 }
@@ -404,19 +405,38 @@
 .shoreNotes figure::before {
   content: "";
   position: absolute;
-  inset: -0.5rem auto -0.5rem 0;
+  inset: -0.25rem auto 0 0;
   border-left: 2px solid var(--outline);
 }
 
 .shoreNotes blockquote { font: italic clamp(1.1rem, 1.5vw, 1.25rem)/1.5 var(--font-heading); }
 .shoreNotes figcaption { margin-top: 0.7rem; font-size: 0.8125rem; font-weight: 600; }
 
+.welcomeContacts {
+  display: flex;
+  gap: 0;
+  margin-top: 0.35rem;
+  margin-left: -0.25rem;
+}
+
+.cvLink {
+  display: inline-block;
+  margin-top: 0.35rem;
+  color: var(--accent);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-underline-offset: 0.2em;
+}
+
 @media (max-width: 47.999rem) {
-  .shoreNotes > p {
+  .welcomeCopy > p {
     margin-inline: auto;
     text-align: center;
     text-wrap: pretty;
   }
+
+  .welcomeContacts { justify-content: center; margin-left: 0; }
+  .welcomeCopy { text-align: center; }
 
   .shoreNotes figure {
     max-width: 32ch;
@@ -443,6 +463,11 @@
 }
 
 footer.band { background: var(--ocean); }
+.copyright {
+  flex-basis: 100%;
+  margin-top: 0.75rem;
+  font-size: 0.8125rem;
+}
 .footer .headerLink { text-decoration: none; }
 .footer .headerLink > .navLabel { display: block; position: relative; }
 .footer .navLabel::before, .footer .navLabel::after {

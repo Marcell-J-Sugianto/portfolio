@@ -3,6 +3,7 @@ import { useEffect, useRef } from "react";
 
 import CoastalScenery from "@/components/CoastalScenery";
 import ExperienceEntry from "@/components/ExperienceEntry";
+import IconButton from "@/components/IconButton";
 import NavLink from "@/components/NavLink";
 import ProjectEntry from "@/components/ProjectEntry";
 import StackSection from "@/components/StackSection";
@@ -83,6 +84,22 @@ const milestones: { date: string; title: string; organisation: string; descripti
   },
 ];
 
+const projects = [
+  {
+    title: "Portfolio Website",
+    description: "My personal site for sharing what I’ve built, the tools I use and the work I’ve been part of.",
+    image: {
+      src: "/projects-light/portfolio.png",
+      darkSrc: "/projects-dark/portfolio.png",
+      alt: "A screenshot of Marcell JS' portfolio site, showing the Hero Section which has an animated beach scene and a text that says \"Marcell JS. Web developer in Melbourne\"",
+      width: 2559,
+      height: 1599,
+    },
+    liveSiteUrl: "https://portfolio.marcell-js.com",
+    githubRepoUrl: "https://github.com/Marcell-J-Sugianto/portfolio",
+  },
+];
+
 function HeaderLink({ href, label }: { href: string; label: string }) {
   return (
     <a className={styles.headerLink} href={href}>
@@ -96,17 +113,17 @@ function darkBandMask(top: number, bottom: number) {
   return `linear-gradient(
     to bottom,
     transparent calc(${top}px - var(--nav-fade-edge)),
-    rgb(0 0 0 / 8%) calc(${top}px - var(--nav-fade-outer)),
-    rgb(0 0 0 / 25%) calc(${top}px - var(--nav-fade-inner)),
-    rgb(0 0 0 / 50%) ${top}px,
-    rgb(0 0 0 / 75%) calc(${top}px + var(--nav-fade-inner)),
-    rgb(0 0 0 / 92%) calc(${top}px + var(--nav-fade-outer)),
-    black calc(${top}px + var(--nav-fade-edge)) calc(${bottom}px - var(--nav-fade-edge)),
-    rgb(0 0 0 / 92%) calc(${bottom}px - var(--nav-fade-outer)),
-    rgb(0 0 0 / 75%) calc(${bottom}px - var(--nav-fade-inner)),
-    rgb(0 0 0 / 50%) ${bottom}px,
-    rgb(0 0 0 / 25%) calc(${bottom}px + var(--nav-fade-inner)),
-    rgb(0 0 0 / 8%) calc(${bottom}px + var(--nav-fade-outer)),
+    var(--mask-8) calc(${top}px - var(--nav-fade-outer)),
+    var(--mask-25) calc(${top}px - var(--nav-fade-inner)),
+    var(--mask-50) ${top}px,
+    var(--mask-75) calc(${top}px + var(--nav-fade-inner)),
+    var(--mask-92) calc(${top}px + var(--nav-fade-outer)),
+    var(--mask-solid) calc(${top}px + var(--nav-fade-edge)) calc(${bottom}px - var(--nav-fade-edge)),
+    var(--mask-92) calc(${bottom}px - var(--nav-fade-outer)),
+    var(--mask-75) calc(${bottom}px - var(--nav-fade-inner)),
+    var(--mask-50) ${bottom}px,
+    var(--mask-25) calc(${bottom}px + var(--nav-fade-inner)),
+    var(--mask-8) calc(${bottom}px + var(--nav-fade-outer)),
     transparent calc(${bottom}px + var(--nav-fade-edge))
   )`;
 }
@@ -211,10 +228,18 @@ export default function Home() {
           </div>
 
           <div className={styles.shell + " " + styles.shoreNotes}>
-            <p>
-              <b>Hi, My name is Marcell!</b> <br />
-              I studied IT at RMIT and plan to pursue a Master’s in AI. I’m confident in frontend and comfortable with backend, yet still eager to learn more.
-            </p>
+            <div className={styles.welcomeCopy}>
+              <p>
+                <b>Hi, My name is Marcell!</b> <br />
+                I studied IT at RMIT and plan to pursue a Master’s in AI. I’m confident in frontend and comfortable with backend, yet still eager to learn more.
+              </p>
+              <nav className={styles.welcomeContacts} aria-label="Welcome contact links">
+                <IconButton href="mailto:marcelloesugianto@gmail.com" maskSrc="/icons/email.svg" label="Email" />
+                <IconButton href="https://www.linkedin.com/in/marcell-sugianto-135a9a338/" maskSrc="/icons/linkedin.svg" label="LinkedIn" />
+                <IconButton href="https://github.com/Marcell-J-Sugianto" maskSrc="/icons/github.svg" label="GitHub" />
+              </nav>
+              <a className={styles.cvLink} href="/cv/MarcellJoeSugianto_CV.pdf" download>Download CV</a>
+            </div>
             <figure>
               <blockquote>“Whatever you do, work at it with all your heart, as working for the Lord, not for human masters.”</blockquote>
               <figcaption>Colossians 3:23 (NIV)</figcaption>
@@ -249,14 +274,13 @@ export default function Home() {
         <section id="projects" className={styles.shell + " " + styles.section} aria-labelledby="projects-title">
           <div className={styles.project}>
             <h2 id="projects-title">Projects</h2>
-            <ProjectEntry
-              title="Portfolio Website"
-              description="My personal site for sharing what I’ve built, the tools I use and the work I’ve been part of."
-              image={{ src: `/projects-${theme}/portfolio.png`, alt: "A screenshot of Marcell JS' portfolio site, showing the Hero Section which has an animated beach scene and a text that says \"Marcell JS. Web developer in Melbourne\"", width: 2559, height: 1599 }}
-              tags={["Next.js", "TypeScript", "Portfolio"]}
-              liveSiteUrl="https://example.com/"
-              githubRepoUrl="https://github.com/example/portfolio"
-            />
+            {projects.map(({ image, ...project }) => (
+              <ProjectEntry
+                key={project.title}
+                {...project}
+                image={{ ...image, src: theme === "dark" ? image.darkSrc : image.src }}
+              />
+            ))}
           </div>
         </section>
       </main>
@@ -272,6 +296,7 @@ export default function Home() {
             </nav>
           </div>
           <NavLink href="#welcome" label="Back to top" />
+          <p className={styles.copyright}>© 2026 Marcell JS</p>
         </div>
       </footer>
     </>

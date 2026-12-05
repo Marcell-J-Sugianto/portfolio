@@ -1,40 +1,45 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/pages/api-reference/create-next-app).
+# Marcell JS — Portfolio
 
-## Getting Started
+A personal portfolio showcasing my projects, experience, and the tools I use. The site features an animated coastal scene and a responsive layout with light and dark themes.
 
-First, run the development server:
+## Built with
+
+- Next.js and React
+- TypeScript
+- CSS Modules and CSS custom properties
+
+## Getting started
+
+You will need Node.js 20.9 or later and npm.
 
 ```bash
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) to view the site. Changes to the source are reflected by the development server.
 
-You can start editing the page by modifying `pages/index.tsx`. The page auto-updates as you edit the file.
+## Available scripts
 
-[API routes](https://nextjs.org/docs/pages/building-your-application/routing/api-routes) can be accessed on [http://localhost:3000/api/hello](http://localhost:3000/api/hello). This endpoint can be edited in `pages/api/hello.ts`.
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the development server. |
+| `npm run build` | Create a production build. |
+| `npm run start` | Serve the production build after running `npm run build`. |
+| `npm run lint` | Run ESLint. |
 
-The `pages/api` directory is mapped to `/api/*`. Files in this directory are treated as [API routes](https://nextjs.org/docs/pages/building-your-application/routing/api-routes) instead of React pages.
+## Project structure
 
-This project uses [`next/font`](https://nextjs.org/docs/pages/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `src/pages/index.tsx` contains the home page and the `stack`, `milestones`, and `projects` data arrays.
+- `src/components/` contains the scenery, navigation, experience and project entries, and shared controls.
+- `src/styles/globals.css` defines the site palette and theme variables. Component styles live alongside it as CSS Modules.
+- `src/theme/ThemeContext.tsx` manages the selected theme and saves it in browser storage when available.
+- `public/` contains the icons, experience photos, project images, and theme-specific favicons.
 
-## Learn More
+The coastal scene and smooth scrolling respect the visitor’s reduced-motion preference. Stack icons and the portfolio project image change with the selected theme.
 
-To learn more about Next.js, take a look at the following resources:
+## Links
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn-pages-router) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/pages/building-your-application/deploying) for more details.
+- [Portfolio](https://portfolio.marcell-js.com/)
+- [GitHub](https://github.com/Marcell-J-Sugianto)
+- [LinkedIn](https://www.linkedin.com/in/marcell-sugianto-135a9a338/)

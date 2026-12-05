@@ -11,8 +11,6 @@
 }
 
 .coast {
-  --scene-light: var(--coast-sun);
-  --reflection-light: var(--coast-glow);
   --sun-right: 16%;
   --sun-width: clamp(94px, 19cqw, 228px);
   --sun-center: calc(100% - var(--sun-right) - var(--sun-width) / 2);
@@ -23,14 +21,14 @@
   --tide-period: 6s;
   --tide-reach: clamp(5px, 1.1cqw, 14px);
   --coast-grain:
-    radial-gradient(#532f51 1px, transparent 1.2px) 0 0 / 7px 7px,
-    radial-gradient(#fff0db 1px, transparent 1.14px) 2px 4px / 11px 11px;
+    radial-gradient(var(--grain-dark) 1px, transparent 1.2px) 0 0 / 7px 7px,
+    radial-gradient(var(--grain-light) 1px, transparent 1.14px) 2px 4px / 11px 11px;
   position: absolute;
   inset: var(--scene-top, 0px) 0 0;
   container-type: inline-size;
   overflow: hidden;
   pointer-events: none;
-  background: linear-gradient(180deg, var(--coast-sky) 0%, #ffc1a0 34%, #ffd19b 58%, #c97887 60%);
+  background: var(--scene-sky);
 }
 
 .coast > span {
@@ -49,13 +47,13 @@
 .coast::after {
   inset: 0 0 auto;
   height: var(--waterline);
-  mask-image: linear-gradient(transparent, #000 21%, #000 95%, transparent);
+  mask-image: linear-gradient(transparent, var(--mask-solid) 21%, var(--mask-solid) 95%, transparent);
 }
 
 .sand::after {
   inset: 0;
   border-radius: inherit;
-  mask-image: linear-gradient(#000, transparent 45%);
+  mask-image: linear-gradient(var(--mask-solid), transparent 45%);
 }
 
 .sun {
@@ -92,7 +90,7 @@
 .cloud {
   height: 4%;
   opacity: 0.84;
-  background: var(--cloud-light, #ffddbdad);
+  background: var(--cloud-light);
   clip-path: polygon(0% 84%, 9% 48%, 22% 51%, 26% 24%, 40% 18%, 55% 32%,
     60% 13%, 74% 12%, 83% 37%, 96% 43%, 100% 69%, 93% 82%, 69% 88%, 61% 78%, 27% 94%, 12% 83%);
 }
@@ -112,7 +110,7 @@
   left: 22%;
   width: 21%;
   transform: scaleX(-1);
-  background: var(--cloud-dark, #f7a49b);
+  background: var(--cloud-dark);
 }
 
 .cloudThree {
@@ -121,7 +119,7 @@
   top: 45%;
   right: 4%;
   width: 48%;
-  background: var(--cloud-mid, #f5b5a2);
+  background: var(--cloud-mid);
 }
 
 .fastCloudSecond { --cloud-delay: -58.5s; top: 49%; left: 43%; }
@@ -144,7 +142,7 @@
 
 .distantShore {
   inset: 53% 5% 37% -5%;
-  background: var(--distant-shore, #713e58);
+  background: var(--distant-shore);
   clip-path: polygon(0 0, 6% 9%, 12% 16%, 20% 38%, 25% 66%, 34% 79%, 44% 100%, 0 100%);
 }
 
@@ -153,7 +151,7 @@
   background:
     radial-gradient(ellipse 13% 60% at var(--sun-center) 2%,
       color-mix(in srgb, var(--reflection-light) 40%, transparent), transparent 100%),
-    linear-gradient(var(--sea-horizon, #795372), var(--coast-sea) 72%, var(--sea-depth, #463651));
+    linear-gradient(var(--sea-horizon), var(--coast-sea) 72%, var(--sea-depth));
 }
 
 /* The same water depth gives the sand, sea lines, and ripples the same position and curve. */
@@ -177,7 +175,7 @@
   --coastal-water-depth: calc(var(--line-depth) * 0.9);
   --line-opacity: calc(45% + 65% * var(--line-depth));
   /* A full border keeps the curved corners from tapering into zero-width sides. */
-  border: var(--line-thickness) solid var(--sea-line, #d99bb729);
+  border: var(--line-thickness) solid var(--sea-line);
   opacity: var(--line-opacity);
 }
 
@@ -193,8 +191,8 @@
         color-mix(in srgb, var(--scene-light) var(--reflection-strength), transparent) 0% 22%,
         color-mix(in srgb, var(--reflection-light) calc(var(--reflection-strength) * 0.85), transparent) 53%,
         transparent 100%),
-      color-mix(in srgb, var(--sea-line, #d99bb729) var(--line-opacity), transparent);
-    mask: linear-gradient(#000 0 0) padding-box, linear-gradient(#000 0 0);
+      color-mix(in srgb, var(--sea-line) var(--line-opacity), transparent);
+    mask: linear-gradient(var(--mask-solid) 0 0) padding-box, linear-gradient(var(--mask-solid) 0 0);
     mask-composite: exclude;
   }
 }
@@ -282,35 +280,23 @@
   inset: auto 0 0;
   height: 19%;
   clip-path: polygon(0 0, 100% 0, 83% 100%, 16% 100%);
-  background: var(--boat-hull, var(--coast-ink));
+  background: var(--boat-hull);
 }
 
 .skiff::after {
   inset: 0 13% 26% 14%;
   clip-path: polygon(58% 0, 59% 96%, 0 100%, 55% 0, 68% 26%, 100% 94%, 70% 98%);
-  background: var(--boat-sail, #ffe2b5);
+  background: var(--boat-sail);
 }
 
 .sand {
   --coastal-water-depth: 1;
   background: var(--page);
-  box-shadow: 0 -5px 0 #ffe8c8, 0 -12px 0 #efb7b488, 0 -18px 0 #f4c7c43d;
+  box-shadow: 0 -5px 0 var(--shore-foam), 0 -12px 0 var(--shore-edge), 0 -18px 0 var(--shore-haze);
 }
 
 :global([data-theme="dark"]) .coast {
   --sun-right: clamp(3%, calc(50% - 20rem - var(--sun-width)), 16%);
-  --scene-light: #fff3e6;
-  --reflection-light: #f2cfc9;
-  --cloud-light: #edb8b4a6;
-  --cloud-mid: #b68191;
-  --cloud-dark: #986e87;
-  --distant-shore: #5b405b;
-  --sea-horizon: #76546c;
-  --sea-depth: #44364f;
-  --sea-line: #e3aec035;
-  --boat-hull: var(--ocean);
-  --boat-sail: #f8dfd5;
-  background: var(--hero);
 }
 
 :global([data-theme="dark"]) .sand {

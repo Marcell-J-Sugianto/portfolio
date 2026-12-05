@@ -24,7 +24,7 @@
 .icon {
   object-fit: contain;
   border-radius: 0.35rem;
-  box-shadow: 0 3px 7px rgb(0 0 0 / 22%);
+  box-shadow: 0 3px 7px var(--shadow-soft);
   transform-origin: center bottom;
   transition: transform 180ms ease;
 }

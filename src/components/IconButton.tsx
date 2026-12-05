@@ -1,4 +1,5 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import ViewportTooltip from "@/components/ViewportTooltip";
 import styles from "@/styles/IconButton.module.css";
 
 type IconButtonProps = {
@@ -16,6 +17,25 @@ export default function IconButton({
 }: IconButtonProps) {
   const labelRef = useRef<HTMLSpanElement>(null);
   const boldRef = useRef<HTMLSpanElement>(null);
+  const linkRef = useRef<HTMLAnchorElement>(null);
+  const [hovered, setHovered] = useState(false);
+  const [focused, setFocused] = useState(false);
+  const [dismissed, setDismissed] = useState(false);
+  const hideTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  function showTooltip() {
+    if (hideTimer.current) clearTimeout(hideTimer.current);
+    setDismissed(false);
+    setHovered(true);
+  }
+
+  function hideTooltip() {
+    hideTimer.current = setTimeout(() => setHovered(false), 120);
+  }
+
+  useEffect(() => () => {
+    if (hideTimer.current) clearTimeout(hideTimer.current);
+  }, []);
 
   useEffect(() => {
     const normal = labelRef.current;
@@ -42,11 +62,17 @@ export default function IconButton({
   }, [label, showLabel]);
 
   return (
-    <a className={styles.link} href={href} aria-label={showLabel ? undefined : label}>
+    <a ref={linkRef} className={styles.link} href={href} target={href.startsWith("#") ? undefined : "_blank"} rel={href.startsWith("#") ? undefined : "noopener noreferrer"} aria-label={showLabel ? undefined : label}
+      onPointerEnter={(event) => { if (event.pointerType !== "touch") showTooltip(); }}
+      onPointerLeave={hideTooltip}
+      onFocus={(event) => { setFocused(event.currentTarget.matches(":focus-visible")); setDismissed(false); }}
+      onBlur={() => setFocused(false)}
+      onKeyDown={(event) => { if (event.key === "Escape") setDismissed(true); }}>
       <span className={styles.circle} aria-hidden="true">
         <span className={styles.icon} style={{ maskImage: `url("${maskSrc}")` }} />
       </span>
       {showLabel && <span ref={labelRef} className={styles.label}>{label}<span className={styles.boldReveal} aria-hidden="true"><span ref={boldRef} className={styles.bold}>{label}</span></span></span>}
+      {!showLabel && <ViewportTooltip anchorRef={linkRef} label={label} visible={!dismissed && (hovered || focused)} onPointerEnter={showTooltip} onPointerLeave={hideTooltip} />}
     </a>
   );
 }

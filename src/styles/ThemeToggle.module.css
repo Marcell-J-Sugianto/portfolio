@@ -49,7 +49,7 @@
 @supports (mask-image: linear-gradient(black, transparent)) and (mask-composite: exclude) and
   ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   :global([data-theme="light"]) :global(header[data-scrolled]) .baseLayer {
-    mask-image: linear-gradient(black, black), var(--nav-band-mask, linear-gradient(transparent, transparent));
+    mask-image: linear-gradient(var(--mask-solid), var(--mask-solid)), var(--nav-band-mask, linear-gradient(transparent, transparent));
     mask-size: 100% var(--nav-mask-height, 0px);
     mask-position: 0 var(--nav-mask-offset, 0px);
     mask-repeat: no-repeat;
