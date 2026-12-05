@@ -229,10 +229,16 @@ export default function Home() {
 
           <div className={styles.shell + " " + styles.shoreNotes}>
             <div className={styles.welcomeCopy}>
-              <p>
-                <b>Hi, My name is Marcell!</b> <br />
-                I studied IT at RMIT and plan to pursue a Master’s in AI. I’m confident in frontend and comfortable with backend, yet still eager to learn more.
+              <p><b>Hi, My name is Marcell!</b></p>
+              <p className={styles.availability}>
+                <span>
+                  <svg aria-hidden="true" viewBox="0 0 22 24" fill="none">
+                    <path d="M11 2v15M9 4 2.8 16h6.1V4ZM13 7l5.3 9H13V7ZM2 19h18l-2.6 3H4.6L2 19Z" stroke="currentColor" strokeWidth="1.15" strokeLinejoin="round" />
+                  </svg>
+                  Open to work
+                </span>
               </p>
+              <p>I studied IT at RMIT and plan to pursue a Master’s in AI. I’m confident in frontend and comfortable with backend, yet still eager to learn more.</p>
               <nav className={styles.welcomeContacts} aria-label="Welcome contact links">
                 <IconButton href="mailto:marcelloesugianto@gmail.com" maskSrc="/icons/email.svg" label="Email" />
                 <IconButton href="https://www.linkedin.com/in/marcell-sugianto-135a9a338/" maskSrc="/icons/linkedin.svg" label="LinkedIn" />
