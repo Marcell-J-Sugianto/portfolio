@@ -389,10 +389,39 @@
 
 .welcomeCopy > p b {
   display: inline-block;
-  margin-bottom: 0.55rem;
   color: var(--accent);
   font: 700 clamp(1.5rem, 2.5vw, 2rem)/1.15 var(--font-heading);
   letter-spacing: -0.025em;
+}
+
+.welcomeCopy > .availability {
+  margin: 0.7rem 0 0.8rem;
+  color: var(--accent);
+  font-size: 0.875rem;
+  font-weight: 650;
+  line-height: 1.4;
+}
+
+.availability span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.availability svg {
+  flex: none;
+  width: 1.35rem;
+  height: 1.45rem;
+  transform-origin: center bottom;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .availability svg { animation: sailRock 3s ease-in-out infinite; }
+}
+
+@keyframes sailRock {
+  0%, 100% { transform: rotate(-3deg); }
+  50% { transform: rotate(3deg); }
 }
 
 .shoreNotes figure {
@@ -436,6 +465,11 @@
   }
 
   .welcomeContacts { justify-content: center; margin-left: 0; }
+  .welcomeCopy > .availability {
+    margin-inline: auto;
+  }
+  .availability span { position: relative; }
+  .availability svg { position: absolute; right: calc(100% + 0.65rem); }
   .welcomeCopy { text-align: center; }
 
   .shoreNotes figure {
